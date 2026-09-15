@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --ink: #171614;
+  --paper: #f0ece3;
+  --muted: #b7b1a7;
+  --blue: #2449f2;
+  --lilac: #c7baff;
+  --coral: #f49c88;
+  --line: #514d46;
+  --dark-line: #925d50;
+  --deep-blue: #102380;
+  --glass-edge: #c7baff55;
+  --glass-glint: #f0ece388;
+  --glass-clear: #c7baff05;
+  --glass-soft: #f0ece333;
+  --blue-glass: #2449f266;
+  --lilac-glass: #c7baff77;
+  --shadow: #08071144;
+  --case-surface: #563f36;
+  --clay-dark: #432c23;
+  --clay-mid: #997f6c;
+  --clay-light: #b6a494;
+  --clay-edge: #e3c7ae77;
+  --grain: #f0ece33d;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "Courier New", monospace;
+  --gutter: clamp(24px, 4.2vw, 80px);
+}

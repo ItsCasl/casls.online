@@ -1,8 +1,73 @@
 export const site = {
   name: "Casls Online",
-  description:
-    "Eine eigenständige Grundlage für individuelle Webdesign-Projekte von Casls.",
+  description: "Individuelles Webdesign von Casls. Websites, die aus dem Verständnis Ihres Geschäfts entstehen.",
   links: {
     dataAndStrategy: "https://casls.de",
+    contact: "https://casls.de/#contact",
+  },
+  navigation: [
+    { label: "Arbeit", href: "#arbeit", className: "" },
+    { label: "Arbeitsweise", href: "#methode", className: "nav-method" },
+    { label: "Projekt besprechen", href: "#kontakt", className: "nav-contact" },
+  ],
+  hero: {
+    eyebrow: "Webdesign aus Geschäftsverständnis.",
+    title: ["Erst verstehen.", "Dann", "überzeugen."],
+    description: "Eine gute Website beginnt nicht mit einem Layout. Sondern mit Ihrem Geschäft. Und dem, was es besonders macht.",
+    action: "Unsere Haltung",
+    discipline: "Strategie · Design · Entwicklung",
+    scroll: "Eine Idee. Fünf Perspektiven.",
+    artworkLabel: "Form follows understanding",
+  },
+  shift: {
+    eyebrow: "02 / Die Perspektive",
+    title: ["Bevor etwas schön wird,", "muss es Sinn ergeben."],
+    description: "Nicht fünf einzelne Leistungen. Fünf Perspektiven auf eine stimmige Website.",
+    parts: [
+      { name: "Verständnis", text: "Was macht Ihr Geschäft aus? Und für wen ist es da?" },
+      { name: "Struktur", text: "Was ist wesentlich? Und was darf in den Hintergrund?" },
+      { name: "Sprache", text: "Die richtigen Worte. Klar, eigenständig und auf den Punkt." },
+      { name: "Design", text: "Eine sichtbare Haltung. Mit Raum, Rhythmus und Charakter." },
+      { name: "Bewegung", text: "Aufmerksamkeit führen. Zusammenhänge spürbar machen." },
+    ],
+  },
+  showcase: {
+    eyebrow: "03 / Raum für Arbeit",
+    name: "Vatra Studio",
+    status: "Geplanter Showcase · Platzhalter",
+    title: ["Ein Platz für", "echte Einblicke."],
+    description: "Hier soll die Geschichte hinter einem Webauftritt sichtbar werden. Von der ersten Frage bis zur gestalterischen Entscheidung.",
+    mediaLabel: "Vorschaufläche — kein Projektscreenshot",
+    mediaNote: "Raum für den künftigen Showcase",
+    detailLabel: "Die Case-Study-Struktur ansehen",
+    disclaimer: "Noch keine veröffentlichte Case Study: Projektfakten, Screenshots und Ergebnisse werden erst nach Prüfung und Freigabe ergänzt.",
+    fields: [
+      { name: "Ausgangspunkt", text: "Platzhalter für bestätigten Kontext, Ziele und Aufgabenstellung." },
+      { name: "Ansatz", text: "Platzhalter für belegte Überlegungen und gestalterische Entscheidungen." },
+      { name: "Einblicke", text: "Platzhalter für freigegebene Screenshots und nachvollziehbare Details." },
+    ],
+  },
+  method: {
+    eyebrow: "04 / Die Arbeitsweise",
+    title: ["Gute Gestaltung.", "Gute Fragen."],
+    description: "Vom ersten Gespräch bis zum letzten Detail: ein gemeinsamer Weg zu einer Website, die zu Ihnen passt.",
+    steps: [
+      { title: "Zuhören.", label: "Den Kern finden", text: "Wir sprechen über Ihr Geschäft, Ihre Menschen und Ihre Ziele. Was soll bleiben? Was soll sich verändern?" },
+      { title: "Verdichten.", label: "Klarheit schaffen", text: "Aus vielen Gedanken wird eine Richtung. Wir ordnen Inhalte, setzen Schwerpunkte und entwickeln eine klare Geschichte." },
+      { title: "Gestalten.", label: "Haltung sichtbar machen", text: "Typografie, Farbe, Raum und Bewegung übersetzen diese Geschichte in einen eigenständigen digitalen Auftritt." },
+      { title: "Schärfen.", label: "Ins Detail gehen", text: "Wir prüfen Sprache, Bedienbarkeit und Umsetzung auf verschiedenen Geräten. Und arbeiten nach, bis alles zusammenpasst." },
+    ],
+  },
+  invitation: {
+    eyebrow: "05 / Der Anfang",
+    title: ["Was soll Ihre Website", "wirklich erzählen?"],
+    description: "Eine erste Idee reicht. Den richtigen Fragen gehen wir gemeinsam nach.",
+    action: "Lassen Sie uns sprechen",
+    contactNote: "Kontakt über Casls.de",
+  },
+  footer: {
+    signature: "Eigenständige Websites. Ein klarer Gedanke.",
+    connection: "Daten & Strategie",
+    backToTop: "Zurück nach oben",
   },
 } as const;
