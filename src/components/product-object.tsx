@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
 
+import { VatraReveal } from "@/components/vatra-reveal";
+import { site } from "@/content/site";
+
 const layers = [
   { x: -72, y: 38, rotate: -8, depth: 0 },
   { x: 52, y: -46, rotate: 6, depth: 1 },
@@ -31,31 +34,42 @@ export function ProductObject({ final = false }: { final?: boolean }) {
             {index === 2 && (
               <div className="product-interface">
                 <div className="interface-bar">
-                  <span>CASLS.ONLINE / 01</span>
+                  <span className="interface-brand interface-brand-casls">CASLS.ONLINE / 01</span>
+                  <span className="interface-brand interface-brand-vatra">VATRA STUDIO</span>
                   <span className="interface-dots"><i /><i /><i /></span>
                 </div>
                 <div className="interface-body">
-                  <p>Vatra Studio</p>
-                  <strong>Geplanter<br /><em>Showcase.</em></strong>
-                  <span>Inhalte nach Prüfung und Freigabe</span>
+                  <div className="concept-interface">
+                    <p>Vatra Studio</p>
+                    <strong>Geplanter<br /><em>Showcase.</em></strong>
+                    <span>Inhalte nach Prüfung und Freigabe</span>
+                  </div>
+                  <VatraReveal />
                 </div>
               </div>
             )}
           </div>
         ))}
       </div>
-      <span className="object-index">CO—01 / FORM IN PROGRESS</span>
+      <span className="object-index">
+        {site.story.stages.map((stage, index) => (
+          <span className={`status-stage-${index + 1}`} key={stage.id}>{stage.objectStatus}</span>
+        ))}
+      </span>
     </div>
   );
 }
 
 export function StageDiagram({ stage }: { stage: number }) {
+  const content = site.story.stages[stage - 1];
+
   return (
     <div className={`stage-diagram stage-diagram-${stage}`} aria-hidden="true">
       <div>
         {[0, 1, 2, 3, 4].map((layer) => <span key={layer} style={{ "--mini-layer": layer } as CSSProperties} />)}
       </div>
-      <small>{String(stage).padStart(2, "0")} / 05</small>
+      <small className="stage-diagram-status">{content.objectStatus}</small>
+      <small className="stage-diagram-count">{content.counter}</small>
     </div>
   );
 }

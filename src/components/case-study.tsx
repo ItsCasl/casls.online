@@ -1,4 +1,5 @@
 import { Arrow } from "@/components/arrow";
+import { VatraHomepageSlot } from "@/components/vatra-reveal";
 import { site } from "@/content/site";
 
 export function CasePreview() {
@@ -10,9 +11,7 @@ export function CasePreview() {
           <span>VATRA STUDIO</span>
         </div>
         <div className="case-window-body">
-          <span className="case-window-label">Geplanter Showcase</span>
-          <p>Ein Rahmen für<br /><em>echte Inhalte.</em></p>
-          <div className="case-window-layers"><i /><i /><i /></div>
+          <VatraHomepageSlot expanded />
         </div>
       </div>
       <div className="case-preview-label"><span className="status-dot" />{site.showcase.mediaLabel}</div>

@@ -4,19 +4,35 @@ import { site } from "@/content/site";
 
 export function ProductStory() {
   return (
-    <section className="product-story" data-product-story aria-labelledby="hero-title">
+    <section className="product-story" data-product-story data-stage="1" data-vatra-stage="0" aria-labelledby="hero-title">
       <div className="story-stage section-pad" aria-hidden="true">
         <div className="story-object"><ProductObject /></div>
         <div className="story-progress">
-          <span>{site.story.label}</span>
-          <span className="progress-line"><i /></span>
-          <span>01 — 05</span>
+          <span className="story-stage-status">
+            {site.story.stages.map((stage, index) => (
+              <span className={`status-stage-${index + 1}`} key={stage.id}>{stage.objectStatus}</span>
+            ))}
+          </span>
+          <span className="progress-line">
+            {site.story.stages.map((stage) => <span className="progress-step" key={stage.id}><i /></span>)}
+          </span>
+          <span className="story-stage-count">
+            {site.story.stages.map((stage, index) => (
+              <span className={`status-stage-${index + 1}`} key={stage.id}>{stage.counter}</span>
+            ))}
+          </span>
         </div>
       </div>
 
       <div className="story-chapters section-pad">
         {site.story.stages.map((stage, index) => (
-          <article className={`story-chapter story-chapter-${index + 1}`} key={stage.title}>
+          <article
+            className={`story-chapter story-chapter-${index + 1}`}
+            id={stage.id}
+            data-story-chapter
+            data-stage-index={index + 1}
+            key={stage.title}
+          >
             <div className="story-copy">
               <p className="eyebrow"><span>{stage.number}</span> / {stage.kicker}</p>
               {index === 0 ? (

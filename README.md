@@ -29,13 +29,16 @@ fertige Auftritt.
 - `src/components/product-story.tsx`: fünf Kapitel mit einem gemeinsamen Objekt.
 - `src/components/scroll-motion.tsx`: einzige eigene Client-Komponente.
 - `src/components/case-study.tsx`: austauschbare Vorschau und native Detailansicht.
+- `src/content/vatra.ts`: zentrale Vatra-Reveal- und Asset-Konfiguration.
+- `public/vatra/`: geprüfte, lokale Kopien freigegebener Vatra-Referenzmedien.
 - `src/app/style-tile/page.tsx`: Design-Ansicht mit echten Website-Komponenten
   (nicht zur Indexierung bestimmt).
 
-Die Seite verwendet Systemschriften und CSS-Materialien, keine entfernten
-Fonts, Stockbilder, Videos, generierten Assets oder neue Laufzeitabhängigkeiten.
-Next.js rendert Seiten und Inhalte statisch vor. Es gibt kein Backend, CMS,
-Formular-Backend oder Tracking.
+Die Seite verwendet Systemschriften, CSS-Materialien und drei lokal abgelegte,
+unveränderte Referenzmedien aus dem vorhandenen Vatra-Projektbestand. Es gibt
+keine entfernten Fonts, Stockbilder, Videos, generierten Assets oder neue
+Laufzeitabhängigkeiten. Next.js rendert Seiten und Inhalte statisch vor. Es
+gibt kein Backend, CMS, Formular-Backend oder Tracking.
 
 ## Scroll-Verhalten
 
@@ -44,6 +47,10 @@ Der Browser behält die native Scrollrichtung und die Anker-Navigation. Ab
 gepinnt. Ein IntersectionObserver begrenzt die Scroll-Berechnungen auf die
 sichtbare Story; requestAnimationFrame aktualisiert ausschließlich
 CSS-Variablen für Ordnung, Oberfläche, Reduktion und finalen Frame.
+Das sichtbare Kapitel bestimmt dabei diskret beide Statusanzeigen; nur die
+Linie innerhalb des aktiven Fünftels folgt dem lokalen Kapitelfortschritt.
+Direkte Sprünge zu den Kapitel-IDs werden aus der realen Elementposition
+ermittelt und zeigen sofort den passenden Status.
 
 Bis 900 px Breite entfallen Pinning und JavaScript-Choreografie.
 `prefers-reduced-motion: reduce` deaktiviert Transformationen durch Scrollen,
@@ -55,10 +62,12 @@ native `details` der Projektvorschau bedienbar.
 ## Bewusste Platzhalter
 
 Vatra Studio ist ausschließlich als **geplanter Showcase** gekennzeichnet.
-Die abstrakte Vorschau ist kein Projektscreenshot und keine behauptete
-Kundenarbeit. Ausgangspunkt, Ansatz und Einblicke müssen durch bestätigte
-Projektinformationen und freigegebene Medien ersetzt werden. Es gibt keine
-erfundenen Resultate oder Kundenstimmen.
+Die fünfstufige Reveal-Struktur verwendet vorhandene Referenzen für Farbwelt,
+Waldmotiv und Navigation. Der Interaktionszustand und die vollständige,
+vertikale Startansicht bleiben ausdrücklich markierte Medien-Slots. Sie werden
+in `src/content/vatra.ts` zentral ersetzt, sobald geprüftes Material vorliegt;
+für die Langansicht ist ein optimiertes, hochauflösendes Bild vorgesehen.
+Es gibt keine erfundenen Screens, Funktionen, Resultate oder Kundenstimmen.
 
 Der Kontakt-Button öffnet direkt `mailto:the@casls.de`; es gibt kein Formular
 und keine Erfolgsmeldungs-Attrappe. Der Header verlinkt für Daten & Strategie

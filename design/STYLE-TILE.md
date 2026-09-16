@@ -13,11 +13,12 @@ die Website.
 | `--muted` | `#b7b1a7` | Sekundärtext auf dunklem Grund |
 | `--blue` | `#2449f2` | Elektrisches Licht und digitale Oberfläche |
 | `--lilac` | `#c7baff` | Konturen, Orientierung und Fokus |
-| `--coral` | `#f49c88` | Geplanter Showcase-Raum |
+| `--coral` | `#f49c88` | Sekundärer warmer Akzent |
 | `--line` | `#514d46` | Trennlinien auf dunklem Grund |
 
 Creme bleibt die primäre Schriftfarbe auf dunklen Flächen. Blau trägt die
-Produktwerdung; Koralle ist ausschließlich dem Showcase-Kapitel vorbehalten.
+Produktwerdung; im Vatra-Reveal übernimmt die vorhandene Braun- und Waldwelt
+schrittweise die zentrale Fläche.
 
 ## Typografie
 
@@ -52,12 +53,19 @@ Scrollrichtung bleibt nativ. Beim Rückwärtsscrollen werden dieselben Zustände
 deterministisch rückwärts durchlaufen. Mobile und `prefers-reduced-motion`
 zeigen fünf statische Zustandsbilder im normalen Lesefluss.
 
+Der technische Kapitelstatus wird aus dem Kapitel ermittelt, das die
+Viewport-Mitte schneidet. Linker Status, rechter Zähler und die Mikrozeile am
+Objekt wechseln gemeinsam in fünf diskrete Zustände; nur das aktive Segment
+der Fortschrittslinie bewegt sich innerhalb eines Kapitels kontinuierlich.
+
 ## Beispiel-Case-Study
 
-Der korallfarbene Bereich übernimmt den finalen digitalen Frame als größere
-Vorschaufläche. `Vatra Studio` ist eindeutig als geplanter Showcase und
-Platzhalter markiert. Es werden keine Projektergebnisse, Screenshots,
-Kundenaussagen oder unbestätigten Fakten behauptet.
+Der finale digitale Frame öffnet innerhalb derselben Objektfläche eine
+fünfstufige Vatra-Choreografie: vorhandene Farbwelt, Waldmotiv und
+Navigationsreferenz; danach ein klar markierter Interaktions-Slot und ein
+maskierter Slot für eine spätere vertikale Startseitenansicht. Die zentrale
+Konfiguration liegt in `src/content/vatra.ts`. Es werden keine Funktionen,
+Projektergebnisse, Kundenaussagen oder unbestätigten Fakten behauptet.
 
 ## Visual Story
 
@@ -77,7 +85,7 @@ Kundenaussagen oder unbestätigten Fakten behauptet.
 | Strukturieren | ca. 1,1 Viewport-Höhen | Objekt bleibt dasselbe; Ebenen richten sich kontinuierlich aus. | Statisches, geordnetes Ebenenbild. |
 | Gestalten | ca. 1,1 Viewport-Höhen | Raster, Farbe und Typografie treten schrittweise hervor. | Statische farbige Oberfläche. |
 | Schärfen | ca. 1,1 Viewport-Höhen | Äußere Ebenen verschwinden, Bewegung wird ruhiger. | Statische Zentralfläche mit reduzierten Ebenen. |
-| Fertiger Auftritt | ca. 1,1 Viewport-Höhen | Die Form kippt in die Fläche und wird zum Website-Frame. | Statischer finaler Frame; normaler Lesefluss. |
+| Fertiger Auftritt | ca. 1,9 Viewport-Höhen | Die Form kippt in die Fläche; fünf Vatra-Ebenen werden innerhalb desselben Frames sichtbar. | Statischer finaler Frame; normaler Lesefluss. |
 
 ## Inhaltliche Grenzen
 
