@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const phase = (value: number, start: number, end: number) => clamp((value - start) / (end - start));
+const ease = (value: number) => value * value * (3 - 2 * value);
 const mix = (from: number, to: number, progress: number) => from + (to - from) * progress;
 
 function activeChapter(rects: DOMRect[], anchor: number) {
@@ -57,7 +58,9 @@ export function ScrollMotion() {
         const design = phase(progress, 0.35, 0.59);
         const sharpen = phase(progress, 0.54, 0.78);
         const stage = activeIndex;
-        const finish = stage < 4 ? 0 : stage === 4 ? phase(chapterProgress, 0.48, 0.82) : 1;
+        // The final docking belongs to chapter 05 itself. It reaches the
+        // stable end state at 75%, leaving the final quarter as a quiet hold.
+        const finish = stage < 5 ? 0 : ease(phase(chapterProgress, 0.04, 0.75));
         const vatra2 = stage > 2 ? 1 : stage === 2 ? phase(chapterProgress, 0, 0.3) : 0;
         const vatra3 = stage > 3 ? 1 : stage === 3 ? phase(chapterProgress, 0, 0.34) : 0;
         const vatra4 = stage > 4 ? 1 : stage === 4 ? phase(chapterProgress, 0.05, 0.48) : 0;
@@ -108,6 +111,8 @@ export function ScrollMotion() {
 
         caseElement.dataset.caseSection = activeId;
         caseElement.style.setProperty("--case-preview-progress", progress.toFixed(4));
+        const frameDepth = Math.sin(progress * Math.PI);
+        caseElement.style.setProperty("--case-frame-depth", frameDepth.toFixed(4));
         caseNavigation.forEach((item) => {
           const isActive = item.dataset.caseNav === activeId;
           item.classList.toggle("is-active", isActive);

@@ -12,9 +12,16 @@ type AnchorStyle = CSSProperties & {
 export function CasePreview({ interactiveNavigation = false }: { interactiveNavigation?: boolean }) {
   return (
     <div className="case-preview">
-      <div className="case-window" aria-hidden="true">
+      <div className="case-window">
         <div className="case-window-bar">
-          <span>CASLS.ONLINE / 06</span>
+          <a
+            aria-label="Aktuellen Vatra-Auftritt auf vatrastudio.de öffnen"
+            href={vatraReveal.source.url}
+            rel="noreferrer noopener"
+            target="_blank"
+          >
+            vatrastudio.de ↗
+          </a>
           <span>VATRA STUDIO</span>
         </div>
         <div className="case-window-body">
