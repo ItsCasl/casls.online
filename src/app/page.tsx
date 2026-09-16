@@ -1,5 +1,6 @@
 import { Arrow } from "@/components/arrow";
 import { CaseStudy } from "@/components/case-study";
+import { CollaborationObject } from "@/components/collaboration-object";
 import { ProductStory } from "@/components/product-story";
 import { ScrollMotion } from "@/components/scroll-motion";
 import { BrandLogo, SiteHeader } from "@/components/site-header";
@@ -15,16 +16,16 @@ export default function HomePage() {
           <ProductStory />
           <CaseStudy />
 
-          <section id="methode" className="method section-pad" aria-labelledby="method-title">
+          <section id="methode" className="method section-pad" data-method-story data-collaboration-stage="1" aria-labelledby="method-title">
             <div className="method-intro">
               <p className="eyebrow">06 / {site.method.eyebrow}</p>
               <h2 id="method-title">{site.method.title[0]}<br /><em>{site.method.title[1]}</em></h2>
               <p className="method-description">{site.method.description}</p>
-              <span className="method-glyph" aria-hidden="true"><Arrow down /></span>
+              <CollaborationObject />
             </div>
             <ol className="method-steps">
               {site.method.steps.map((step, index) => (
-                <li key={step.title}>
+                <li data-method-step key={step.title}>
                   <span className="step-number" aria-hidden="true">0{index + 1}</span>
                   <div><p className="eyebrow">{step.label}</p><h3>{step.title}</h3><p>{step.text}</p></div>
                 </li>

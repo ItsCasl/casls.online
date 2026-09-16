@@ -67,13 +67,13 @@ export const site = {
     ],
   },
   showcase: {
-    eyebrow: "Geplanter Showcase · Platzhalter",
+    eyebrow: "Geplanter Showcase · authentische Vorschau",
     name: "Vatra Studio",
     title: ["Raum für", "belegte Einblicke."],
-    description: "Sobald freigegebene Inhalte vorliegen, zeige ich hier nachvollziehbar, welche Fragen, Entscheidungen und gestalterischen Details den Auftritt geprägt haben.",
-    mediaLabel: "Vorschaufläche — kein Projektscreenshot",
+    description: "Die Vorschau zeigt vorhandene Vatra-Startseiteninhalte und Originalmedien. Projektkontext und gestalterische Entscheidungen ergänze ich erst, wenn sie geprüft und freigegeben sind.",
+    mediaLabel: "Vatra-Referenz · vorhandene Startseiteninhalte",
     detailLabel: "Vorbereitete Case-Study-Struktur ansehen",
-    disclaimer: "Noch keine veröffentlichte Case Study: Projektfakten, Screenshots und Ergebnisse ergänze ich erst nach Prüfung und Freigabe.",
+    disclaimer: "Noch keine veröffentlichte Case Study: Die sichtbaren Medien stammen aus dem vorhandenen Vatra-Bestand; Projektfakten und Ergebnisse ergänze ich erst nach Prüfung und Freigabe.",
     fields: [
       { name: "Ausgangspunkt", text: "Platzhalter für bestätigten Kontext, Ziele und Aufgabenstellung." },
       { name: "Entscheidungen", text: "Platzhalter für belegte Überlegungen und gestalterische Entscheidungen." },

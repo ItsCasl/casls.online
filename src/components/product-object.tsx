@@ -1,7 +1,9 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { VatraReveal } from "@/components/vatra-reveal";
+import { VatraPagePreview, VatraReveal } from "@/components/vatra-reveal";
 import { site } from "@/content/site";
+import { vatraReveal } from "@/content/vatra";
 
 const layers = [
   { x: -72, y: 38, rotate: -8, depth: 0 },
@@ -62,12 +64,21 @@ export function ProductObject({ final = false }: { final?: boolean }) {
 
 export function StageDiagram({ stage }: { stage: number }) {
   const content = site.story.stages[stage - 1];
+  const stageAsset = stage === 2
+    ? vatraReveal.assets.tree
+    : stage === 3
+      ? vatraReveal.assets.navigationReference
+      : vatraReveal.assets.redVelvet;
 
   return (
     <div className={`stage-diagram stage-diagram-${stage}`} aria-hidden="true">
-      <div>
+      <div className="stage-diagram-planes">
         {[0, 1, 2, 3, 4].map((layer) => <span key={layer} style={{ "--mini-layer": layer } as CSSProperties} />)}
       </div>
+      {stage >= 2 && stage <= 4 ? (
+        <div className="stage-diagram-vatra"><Image src={stageAsset.src} alt="" fill sizes="70vw" /></div>
+      ) : null}
+      {stage === 5 ? <div className="stage-diagram-page"><VatraPagePreview /></div> : null}
       <small className="stage-diagram-status">{content.objectStatus}</small>
       <small className="stage-diagram-count">{content.counter}</small>
     </div>

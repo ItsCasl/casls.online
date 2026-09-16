@@ -28,13 +28,14 @@ fertige Auftritt.
 - `src/components/product-object.tsx`: Ebenenobjekt und statische Zustandsbilder.
 - `src/components/product-story.tsx`: fünf Kapitel mit einem gemeinsamen Objekt.
 - `src/components/scroll-motion.tsx`: einzige eigene Client-Komponente.
-- `src/components/case-study.tsx`: austauschbare Vorschau und native Detailansicht.
+- `src/components/case-study.tsx`: maskierter, mit dem Seitenscroll bewegter Vatra-Preview.
+- `src/components/collaboration-object.tsx`: eigenständige visuelle Zusammenarbeitsszene.
 - `src/content/vatra.ts`: zentrale Vatra-Reveal- und Asset-Konfiguration.
 - `public/vatra/`: geprüfte, lokale Kopien freigegebener Vatra-Referenzmedien.
 - `src/app/style-tile/page.tsx`: Design-Ansicht mit echten Website-Komponenten
   (nicht zur Indexierung bestimmt).
 
-Die Seite verwendet Systemschriften, CSS-Materialien und drei lokal abgelegte,
+Die Seite verwendet Systemschriften, CSS-Materialien und sechs lokal abgelegte,
 unveränderte Referenzmedien aus dem vorhandenen Vatra-Projektbestand. Es gibt
 keine entfernten Fonts, Stockbilder, Videos, generierten Assets oder neue
 Laufzeitabhängigkeiten. Next.js rendert Seiten und Inhalte statisch vor. Es
@@ -52,6 +53,14 @@ Linie innerhalb des aktiven Fünftels folgt dem lokalen Kapitelfortschritt.
 Direkte Sprünge zu den Kapitel-IDs werden aus der realen Elementposition
 ermittelt und zeigen sofort den passenden Status.
 
+Vatra tritt ab Zustand 02 innerhalb derselben Form auf: zuerst als Waldmotiv,
+dann als vorhandene Navigationsreferenz und schließlich als aus echten
+Startseiteninhalten und Originalbildern zusammengesetzte Seitenansicht. Im
+Showcase bewegt der native Seitenscroll diese vertikale Ansicht durch einen
+maskierten Browserframe; es gibt keinen inneren Scrollbereich. Die Szene zur
+Zusammenarbeit richtet zwei eigenständige Perspektiven entlang der vier
+Prozessschritte zu einer gemeinsamen digitalen Fläche aus.
+
 Bis 900 px Breite entfallen Pinning und JavaScript-Choreografie.
 `prefers-reduced-motion: reduce` deaktiviert Transformationen durch Scrollen,
 Transitions und Sticky-Phasen. Mobile und Reduced Motion zeigen stattdessen
@@ -62,12 +71,13 @@ native `details` der Projektvorschau bedienbar.
 ## Bewusste Platzhalter
 
 Vatra Studio ist ausschließlich als **geplanter Showcase** gekennzeichnet.
-Die fünfstufige Reveal-Struktur verwendet vorhandene Referenzen für Farbwelt,
-Waldmotiv und Navigation. Der Interaktionszustand und die vollständige,
-vertikale Startansicht bleiben ausdrücklich markierte Medien-Slots. Sie werden
-in `src/content/vatra.ts` zentral ersetzt, sobald geprüftes Material vorliegt;
-für die Langansicht ist ein optimiertes, hochauflösendes Bild vorgesehen.
-Es gibt keine erfundenen Screens, Funktionen, Resultate oder Kundenstimmen.
+Die Reveal-Struktur verwendet ausschließlich vorhandene Vatra-Referenzen:
+Waldmotiv, Navigationsaufnahme und Originalbilder. Die vertikale Vorschau ist
+eine im Casls-Projekt aufgebaute Komposition der tatsächlich vorhandenen
+Startseiteninhalte; sie ist keine veröffentlichte Case Study und behauptet
+keine Projektergebnisse. Assets und Texte bleiben über `src/content/vatra.ts`
+zentral austauschbar. Es gibt keine generierten Ersatz-Screens, erfundenen
+Funktionen, Resultate oder Kundenstimmen.
 
 Der Kontakt-Button öffnet direkt `mailto:the@casls.de`; es gibt kein Formular
 und keine Erfolgsmeldungs-Attrappe. Der Header verlinkt für Daten & Strategie

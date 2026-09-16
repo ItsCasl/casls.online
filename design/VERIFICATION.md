@@ -15,18 +15,22 @@ Nutzeränderung in `next-env.d.ts` während des Build-Laufs unangetastet.
 | Scroll Story rückwärts | Identische Statusfolge 05 → 04 → 03 → 02 → 01 |
 | Direkte Kapitel-Sprünge | `#strukturieren` zeigt sofort 02; `#showcase` sofort 05 |
 | Fortschrittslinie | Aktives Segment bewegt sich innerhalb des Kapitels; diskreter Wechsel an der Kapitelgrenze |
-| Vatra-Reveal | Fünf scrollgetriebene Stufen erreicht; alle drei vorhandenen Referenzbilder geladen |
+| Vatra-Reveal | Zustand 01 ohne Vatra; Waldmotiv ab 02, Navigation ab 03, Seitenansicht ab 04/05; vorwärts und rückwärts korrekt |
+| Vatra-Showcase | Native Seitenbewegung bei 0 / 50 / 98 % geprüft; drei unterschiedliche Positionen, Maske ohne inneren Scrollbereich |
+| Zusammenarbeit | Vier diskrete Prozesszustände vorwärts, 03 → 02 → 01 rückwärts und vollständiger Endzustand geprüft |
 | Mobile | Kein Pinning; fünf statische Zustandsbilder vollständig sichtbar |
-| `prefers-reduced-motion: reduce` | Kein Pinning; fünf statische Zustandsbilder vollständig sichtbar |
+| Responsive 375 / 768 / 1024 / 1440 px | Kein horizontaler Überlauf; Showcase ab Desktop sticky, auf Mobile statisch |
+| `prefers-reduced-motion: reduce` | Kein Produkt-, Showcase- oder Prozess-Pinning; statische Endzustände vollständig sichtbar |
 | Casls.de-Link und Kontakt | Korrekte Ziele; beide im Browser fokussierbar; zwei direkte Mail-Kontaktwege |
 | JavaScript-Laufzeitfehler / schwere Browserlogs | 0 / 0 |
-| Visuelle Sichtprüfung | Kapitel 02, Vatra-Navigation, finaler Vatra-Slot und Mobile-Showcase geprüft |
+| Visuelle Sichtprüfung | Zustände 02–05, Showcase-Mitte/-Ende und Kooperation Anfang/Mitte/Ende geprüft |
 
 ## Grenzen
 
 - Chromium lokal geprüft; kein vollständiger Safari-, Firefox- oder
   Realgeräte-Test und kein vollständiger Accessibility-Audit.
 - Keine Feldmessung von Core Web Vitals oder produktiven Nutzungsdaten.
-- Vatra Studio bleibt ein ausdrücklich geplanter Showcase. Interaktionszustand
-  und vollständige Langansicht sind weiterhin klar markierte Medien-Slots.
+- Vatra Studio bleibt ein ausdrücklich geplanter Showcase. Die Vorschau setzt
+  vorhandene Inhalte und Originalmedien zusammen, ist aber keine veröffentlichte
+  Case Study und enthält keine behaupteten Resultate.
 - Es wurde weder deployt noch gepusht.

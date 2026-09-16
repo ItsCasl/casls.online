@@ -60,22 +60,34 @@ der Fortschrittslinie bewegt sich innerhalb eines Kapitels kontinuierlich.
 
 ## Beispiel-Case-Study
 
-Der finale digitale Frame öffnet innerhalb derselben Objektfläche eine
-fünfstufige Vatra-Choreografie: vorhandene Farbwelt, Waldmotiv und
-Navigationsreferenz; danach ein klar markierter Interaktions-Slot und ein
-maskierter Slot für eine spätere vertikale Startseitenansicht. Die zentrale
-Konfiguration liegt in `src/content/vatra.ts`. Es werden keine Funktionen,
-Projektergebnisse, Kundenaussagen oder unbestätigten Fakten behauptet.
+Vatra beginnt bereits in Zustand 02 innerhalb derselben Objektfläche:
+atmosphärisches Waldmotiv, vorhandene Navigationsreferenz, eine zunehmend klare
+Startseitenkomposition und schließlich die vollständige Case-Vorschau. Die
+vertikale Ansicht setzt ausschließlich tatsächlich vorhandene Vatra-Texte und
+Originalbilder ein. Im Showcase wandert sie mit dem nativen Seitenscroll durch
+einen maskierten Browserframe; sie besitzt keinen eigenen Scrollbereich. Die
+zentrale Konfiguration liegt in `src/content/vatra.ts`. Es werden keine
+Funktionen, Projektergebnisse, Kundenaussagen oder unbestätigten Fakten
+behauptet.
+
+## Kooperationsobjekt
+
+Die Zusammenarbeit wiederholt die Raute bewusst nicht. Eine warme, organische
+Perspektive und eine blaue, rasterbasierte Perspektive starten getrennt,
+rücken entlang der vier Prozessschritte zusammen und richten sich gegenseitig
+aus. Erst im Endzustand spannt sich zwischen ihnen eine präzise digitale
+Fläche auf. Mobile und Reduced Motion zeigen diesen lesbaren Endzustand ohne
+3D-Choreografie.
 
 ## Visual Story
 
 | Scene | Visual story | Website copy |
 | --- | --- | --- |
 | 01 — Verstehen | Transparente, versetzte Ebenen, Linien und räumliche Fragmente. | Ich höre zu, bevor ich gestalte. |
-| 02 — Strukturieren | Die Ebenen richten sich an einem gemeinsamen Raster aus. | Gemeinsam klären wir, was sichtbar werden soll. |
-| 03 — Gestalten | Blau, Lila, Typografie und Tiefe bilden eine erkennbare Oberfläche. | Ich entwickle Sprache, Farbe, Typografie und Bewegung. |
-| 04 — Schärfen | Äußere Ebenen verlieren Gewicht; die zentrale Fläche wird ruhig. | Ich prüfe jedes Detail und entferne Unnötiges. |
-| 05 — Der fertige Auftritt | Dieselbe Form schließt sich zu einem digitalen Frame und öffnet den geplanten Showcase. | Aus vielen Entscheidungen wird ein präziser digitaler Rahmen. |
+| 02 — Strukturieren | Die Ebenen richten sich aus; ein echtes Vatra-Waldmotiv tritt fragmentarisch ein. | Gemeinsam klären wir, was sichtbar werden soll. |
+| 03 — Gestalten | Die vorhandene Vatra-Navigation macht die Oberfläche lesbar. | Ich entwickle Sprache, Farbe, Typografie und Bewegung. |
+| 04 — Schärfen | Die Startseitenkomposition wird fast vollständig und die äußeren Ebenen verlieren Gewicht. | Ich prüfe jedes Detail und entferne Unnötiges. |
+| 05 — Der fertige Auftritt | Dieselbe Form schließt sich zur vollständigen Vatra-Referenzansicht. | Aus vielen Entscheidungen wird ein präziser digitaler Rahmen. |
 
 ## Scroll-Pacing
 
@@ -85,7 +97,9 @@ Projektergebnisse, Kundenaussagen oder unbestätigten Fakten behauptet.
 | Strukturieren | ca. 1,1 Viewport-Höhen | Objekt bleibt dasselbe; Ebenen richten sich kontinuierlich aus. | Statisches, geordnetes Ebenenbild. |
 | Gestalten | ca. 1,1 Viewport-Höhen | Raster, Farbe und Typografie treten schrittweise hervor. | Statische farbige Oberfläche. |
 | Schärfen | ca. 1,1 Viewport-Höhen | Äußere Ebenen verschwinden, Bewegung wird ruhiger. | Statische Zentralfläche mit reduzierten Ebenen. |
-| Fertiger Auftritt | ca. 1,9 Viewport-Höhen | Die Form kippt in die Fläche; fünf Vatra-Ebenen werden innerhalb desselben Frames sichtbar. | Statischer finaler Frame; normaler Lesefluss. |
+| Fertiger Auftritt | ca. 1,9 Viewport-Höhen | Die Form kippt in die Fläche und öffnet die vollständige Vatra-Referenzansicht. | Statischer finaler Frame; normaler Lesefluss. |
+| Vatra-Showcase | ca. 2,4 Viewport-Höhen | Der Browserframe bleibt im Abschnitt stehen; die vertikale Ansicht folgt dem Seitenscroll. | Vollständige statische Vorschau ohne inneren Scrollbereich. |
+| Zusammenarbeit | vier Prozessschritte | Zwei Perspektiven nähern sich, richten sich aus und bilden eine gemeinsame Fläche. | Ruhiger, vollständig lesbarer Endzustand. |
 
 ## Inhaltliche Grenzen
 
