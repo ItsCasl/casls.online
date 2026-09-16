@@ -1,92 +1,86 @@
-# Style Tile — Casls Online / 01
+# Style Tile — Casls Online / 02
 
-Editierbare Design-Referenz für den ersten Landingpage-Prototyp. Die Ansicht
-unter `/style-tile` zeigt dieselben CSS-Tokens und Komponenten wie die Website.
-Diese Referenz wurde vor der Landingpage-Implementierung angelegt.
+Editierbare Design-Referenz für den weiterentwickelten Landingpage-Prototyp.
+Die Ansicht unter `/style-tile` verwendet dieselben Tokens und Komponenten wie
+die Website.
 
 ## Farbwelt / echte Tokens
 
 | CSS-Token | Wert | Verwendung |
 | --- | --- | --- |
-| `--ink` | `#171614` | Warmer Bühnenhintergrund, dunkle Schrift auf hellen Kapiteln |
-| `--paper` | `#f0ece3` | Primärtext, heller Kontaktabschluss |
+| `--ink` | `#171614` | Warme, fast schwarze Bühne |
+| `--paper` | `#f0ece3` | Primärtext und heller Kontaktabschluss |
 | `--muted` | `#b7b1a7` | Sekundärtext auf dunklem Grund |
-| `--blue` | `#2449f2` | Elektrisches Licht, innerste Materialschicht |
-| `--lilac` | `#c7baff` | Kapitel Verständnis, Links auf dunklem Grund |
-| `--coral` | `#f49c88` | Kapitel Arbeit / Case-Study-Vorschau |
+| `--blue` | `#2449f2` | Elektrisches Licht und digitale Oberfläche |
+| `--lilac` | `#c7baff` | Konturen, Orientierung und Fokus |
+| `--coral` | `#f49c88` | Geplanter Showcase-Raum |
 | `--line` | `#514d46` | Trennlinien auf dunklem Grund |
 
-Keine kleinen blauen Texte auf schwarzem Grund. Creme auf Blau und Ink auf
-Lilac/Koralle/Paper verwenden. Fokus: kontrastierende doppelte Kontur.
+Creme bleibt die primäre Schriftfarbe auf dunklen Flächen. Blau trägt die
+Produktwerdung; Koralle ist ausschließlich dem Showcase-Kapitel vorbehalten.
 
 ## Typografie
 
 - Display und UI: `Arial, Helvetica, sans-serif`, regulär, enges Tracking.
 - Redaktionelle Betonung: `Georgia, 'Times New Roman', serif`, kursiv.
-- Metadaten: `ui-monospace, monospace`, 12–13 px, lockeres Tracking.
-- H1: fluid von 56 bis 144 px; H2: 44 bis 112 px; Fließtext: 16–21 px.
-- Systemschriften: keine externen Fontanfragen, kein Font-Swap.
-- Typografische Spannung entsteht durch Größenkontrast und Wechsel von
-  Grotesk zu kursiver Antiqua; Text bleibt selektierbar.
+- Metadaten: `ui-monospace, monospace`, 9–12 px, lockeres Tracking.
+- Die Headline lautet exakt `Websites with a point of view.`.
+- Systemschriften vermeiden externe Font-Anfragen und Layout-Shifts.
 
-## Navigation, Button, Link
+## Navigation, Button und Link
 
-Wortmarke `casls.online` mit kleinem lilafarbenem Punkt. Navigation als echte
-Anker: Arbeit → `#arbeit`, Arbeitsweise → `#methode`, Projekt besprechen →
-`#kontakt`. Auf kleinen Displays bleiben Arbeit und Kontakt direkt erreichbar.
-
-Primärer Button: Cremefläche, Ink-Text, runde Enden, mindestens 44 px hoch,
-kleiner diagonaler SVG-Pfeil. Sekundärlinks: Text plus Pfeil, Unterstreichung
-bei Hover; Tastaturfokus nie entfernen. Keine Effekte, die nur per Hover
-Informationen zugänglich machen.
-
-## Beispiel-Case-Study
-
-Großformatige Korallfläche, oben „01 / Projektvorschau“, darunter „Vatra
-Studio“ und explizit „Geplanter Showcase · Platzhalter“. Eine abstrakte
-editorielle Bildfläche reserviert das spätere Medienformat. Sie ist kein
-nachgebauter Vatra-Webauftritt und zeigt keine erfundene Arbeit. Darunter
-ein natives `details` mit den austauschbaren Feldern Ausgangspunkt, Ansatz
-und Einblicke. Keine Ergebniszahlen, Kundenzitate oder Live-Projekt-Links.
+Oben links steht ausschließlich das vorhandene offizielle Casls-Logo mit
+Pantherkopf. Oben rechts führt `Für Daten & Strategie ↗` zu `https://casls.de`.
+Der primäre Kontakt ist ein echter `mailto:the@casls.de`-Link; es gibt kein
+Formular und keine Erfolgsmeldungs-Attrappe. Alle Ziele haben sichtbaren
+Tastaturfokus und mindestens 44 px Bedienhöhe.
 
 ## Materialien, Formen und Bewegung
 
-Ein gefaltetes Lichtblatt aus fünf rechteckigen CSS-Ebenen. Reflexion durch
-lineare Farbverläufe und feine Konturen; keine Kugel, kein WebGL, keine Videos.
-Das gleiche Objekt erscheint als zusammengefügte Form und als aufgefächerte
-Struktur. Material bleibt rein dekorativ und für Screenreader ausgeblendet.
+Fünf rechteckige CSS-Ebenen bilden eine einzige wiedererkennbare Form. Ihre
+Position, Ordnung, Oberfläche, Deckkraft und räumliche Neigung werden direkt
+aus der nativen Scrollposition abgeleitet:
 
-Motion: native Scrollposition → ein begrenzter requestAnimationFrame →
-CSS-Variablen nur für sichtbare Szenen. Nur transform/opacity bewegen.
-Desktop: Sticky-Bühnen für Shift und Methode, Texte außerhalb der animierten
-Materialflächen. Mobile: keine Pins, reduzierte Tiefe, vertikale Erzählung.
-Reduced Motion und ohne JavaScript: vollständiger statischer Lesefluss.
+1. lose, transparente Fragmente;
+2. ausgerichtete Ebenen mit gemeinsamem Raster;
+3. farbige Oberfläche mit Typografie;
+4. reduzierte, stabilisierte Zentralfläche;
+5. einzelner, flacher Website-Frame.
+
+Nur die fünf Kapitel der Produktwerdung verwenden ein gepinntes Objekt. Die
+Scrollrichtung bleibt nativ. Beim Rückwärtsscrollen werden dieselben Zustände
+deterministisch rückwärts durchlaufen. Mobile und `prefers-reduced-motion`
+zeigen fünf statische Zustandsbilder im normalen Lesefluss.
+
+## Beispiel-Case-Study
+
+Der korallfarbene Bereich übernimmt den finalen digitalen Frame als größere
+Vorschaufläche. `Vatra Studio` ist eindeutig als geplanter Showcase und
+Platzhalter markiert. Es werden keine Projektergebnisse, Screenshots,
+Kundenaussagen oder unbestätigten Fakten behauptet.
 
 ## Visual Story
 
 | Scene | Visual story | Website copy |
 | --- | --- | --- |
-| 01 — The statement | Warme dunkle Bühne. Große Grotesk trifft kursive Antiqua. Ein gefaltetes, blau-lilafarbenes Lichtblatt schwebt neben der Haltung. | Websites, die erst verstehen. Und dann überzeugen. |
-| 02 — The shift | Die fünf Schichten fächern sich räumlich auf. Eine lilafarbene Kapitelkante öffnet die Perspektive auf die Bausteine. | Bevor etwas schön wird, muss es Sinn ergeben. Verständnis. Struktur. Sprache. Design. Bewegung. |
-| 03 — The proof | Korallfarbener, großformatiger Raum für den geplanten Showcase. Ein abstrakter Medienhalter zeigt ausdrücklich den Vorschauzustand. | Vatra Studio. Ein Platz für echte Einblicke. Geplanter Showcase — Inhalte folgen nach Freigabe. |
-| 04 — The method | Ein ruhiger dunkler Seitentext bleibt stehen, während vier große nummerierte Schritte daran vorbeiziehen. Eine Linie verbindet sie. | Gute Gestaltung beginnt mit einer guten Frage. Zuhören → Verdichten → Gestalten → Schärfen. |
-| 05 — The invitation | Helles Papier löst die dunkle Bühne ab. Großzügige Typografie, ein klarer Kontaktweg, dezente Verbindung zu Casls.de. | Was soll Ihre Website wirklich erzählen? Lassen Sie uns darüber sprechen. |
+| 01 — Verstehen | Transparente, versetzte Ebenen, Linien und räumliche Fragmente. | Ich höre zu, bevor ich gestalte. |
+| 02 — Strukturieren | Die Ebenen richten sich an einem gemeinsamen Raster aus. | Gemeinsam klären wir, was sichtbar werden soll. |
+| 03 — Gestalten | Blau, Lila, Typografie und Tiefe bilden eine erkennbare Oberfläche. | Ich entwickle Sprache, Farbe, Typografie und Bewegung. |
+| 04 — Schärfen | Äußere Ebenen verlieren Gewicht; die zentrale Fläche wird ruhig. | Ich prüfe jedes Detail und entferne Unnötiges. |
+| 05 — Der fertige Auftritt | Dieselbe Form schließt sich zu einem digitalen Frame und öffnet den geplanten Showcase. | Aus vielen Entscheidungen wird ein präziser digitaler Rahmen. |
 
 ## Scroll-Pacing
 
-Distanzen sind Richtwerte bei normaler Textgröße; Inhalte bestimmen die
-Mindesthöhe. Keine fixen Texthöhen, keine verschachtelten Scrollcontainer.
-
 | Szene | Aktive Distanz | Pinning / Textphasen | Mobile / Reduced Motion |
 | --- | --- | --- | --- |
-| Statement | ca. 1 Viewport-Höhe (100 svh) | Kein Pin. Haltung sofort sichtbar; Material dreht sich beim Verlassen leicht. | Text vor Material, Material kompakter; Reduced Motion statisch. |
-| Shift | ca. 2.0 Viewport-Höhen | Material sticky, fünf Textzeilen laufen nativ vorbei. Schichten fächern im Verlauf auf. | Kein Pin, statisches aufgefächertes Material, alle Bausteine untereinander. |
-| Proof | ca. 1.3 Viewport-Höhen | Kein Pin; Vorschau, Metadaten, aufklappbare Struktur. | Medienformat angepasst, Vorschauhinweis bleibt sichtbar. |
-| Method | ca. 2.0 Viewport-Höhen | Einleitung sticky, vier klar lesbare Schritte mit Raum dazwischen. | Kein Pin, kleinere Abstände, alle Schritte im normalen Fluss. |
-| Invitation | ca. 0.9 Viewport-Höhen | Kein Pin; Frage, CTA, Markenverbindung. | Vollständig statisch. |
+| Verstehen | ca. 1,1 Viewport-Höhen | Objekt gepinnt; Fragmente reagieren leicht auf den nativen Verlauf. | Statisches, deutlich aufgefächertes Zustandsbild. |
+| Strukturieren | ca. 1,1 Viewport-Höhen | Objekt bleibt dasselbe; Ebenen richten sich kontinuierlich aus. | Statisches, geordnetes Ebenenbild. |
+| Gestalten | ca. 1,1 Viewport-Höhen | Raster, Farbe und Typografie treten schrittweise hervor. | Statische farbige Oberfläche. |
+| Schärfen | ca. 1,1 Viewport-Höhen | Äußere Ebenen verschwinden, Bewegung wird ruhiger. | Statische Zentralfläche mit reduzierten Ebenen. |
+| Fertiger Auftritt | ca. 1,1 Viewport-Höhen | Die Form kippt in die Fläche und wird zum Website-Frame. | Statischer finaler Frame; normaler Lesefluss. |
 
 ## Inhaltliche Grenzen
 
-Deutsch ist die einzige ausgearbeitete Sprache; kein funktionsloser EN-Schalter.
-Bei späterer Übersetzung gilt vollständige DE/EN-Parität. Kontakt verwendet
-nur einen vorhandenen Casls-Kontaktweg; keine erfundene Mailadresse.
+Deutsch ist die einzige ausgearbeitete Sprache; ein funktionsloser
+Sprachschalter wird nicht gezeigt. Bei einer späteren englischen Fassung gilt
+vollständige DE/EN-Parität für Inhalt, Links, Metadaten und Accessibility.

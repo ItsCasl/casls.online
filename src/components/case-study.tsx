@@ -4,15 +4,18 @@ import { site } from "@/content/site";
 export function CasePreview() {
   return (
     <div className="case-preview">
-      <div className="case-art" aria-hidden="true">
-        <span className="case-line case-line-one" />
-        <span className="case-line case-line-two" />
-        <span className="case-line case-line-three" />
-        <span className="case-art-word">Einblick.</span>
-        <span className="case-art-index">[ 01 — IN PREPARATION ]</span>
+      <div className="case-window" aria-hidden="true">
+        <div className="case-window-bar">
+          <span>CASLS.ONLINE / 01</span>
+          <span>VATRA STUDIO</span>
+        </div>
+        <div className="case-window-body">
+          <span className="case-window-label">Geplanter Showcase</span>
+          <p>Ein Rahmen für<br /><em>echte Inhalte.</em></p>
+          <div className="case-window-layers"><i /><i /><i /></div>
+        </div>
       </div>
       <div className="case-preview-label"><span className="status-dot" />{site.showcase.mediaLabel}</div>
-      <span className="case-preview-note">{site.showcase.mediaNote}</span>
     </div>
   );
 }
@@ -22,8 +25,7 @@ export function CaseStudy() {
   return (
     <section className="showcase section-pad" id="arbeit" aria-labelledby="showcase-title">
       <div className="chapter-heading">
-        <p className="eyebrow">{content.eyebrow}</p>
-        <span className="small-label">{content.status}</span>
+        <p className="eyebrow">05 / {content.eyebrow}</p>
       </div>
       <div className="case-heading">
         <h2 id="showcase-title">{content.name}<span className="case-title-mark" aria-hidden="true">*</span></h2>

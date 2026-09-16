@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: {
-    default: site.name,
+    default: site.metaTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,

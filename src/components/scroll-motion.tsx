@@ -2,8 +2,12 @@
 
 import { useEffect } from "react";
 
-// Progressive enhancement: all content and material remain visible without JS.
-// No scroll interception, React state, per-frame rendering or animation library.
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+const phase = (value: number, start: number, end: number) => clamp((value - start) / (end - start));
+const mix = (from: number, to: number, progress: number) => from + (to - from) * progress;
+
+// Progressive enhancement only: the native scroll position drives a handful
+// of CSS variables. Content remains complete without JavaScript.
 export function ScrollMotion() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 901px)");
@@ -12,43 +16,64 @@ export function ScrollMotion() {
     function configure() {
       cleanup();
       if (!preference.matches) return;
-      const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-motion]"));
-      const visible = new Set<HTMLElement>();
+
+      const storyNode = document.querySelector<HTMLElement>("[data-product-story]");
+      if (!storyNode) return;
+      const story: HTMLElement = storyNode;
+
       let frame = 0;
+      let active = true;
 
       function update() {
         frame = 0;
-        // Batch reads before writes to avoid forced layout between scenes.
-        const values = Array.from(visible, (scene) => {
-          const rect = scene.getBoundingClientRect();
-          const distance = scene.dataset.motion === "shift"
-            ? Math.max(1, rect.height - window.innerHeight)
-            : rect.height;
-          return [scene, Math.min(1, Math.max(0, -rect.top / distance))] as const;
-        });
-        values.forEach(([scene, progress]) => scene.style.setProperty("--progress", progress.toFixed(4)));
+        if (!active) return;
+
+        const rect = story.getBoundingClientRect();
+        const distance = Math.max(1, rect.height - window.innerHeight);
+        const progress = clamp(-rect.top / distance);
+        const structure = phase(progress, 0.14, 0.38);
+        const design = phase(progress, 0.34, 0.58);
+        const sharpen = phase(progress, 0.54, 0.78);
+        const finish = phase(progress, 0.76, 0.98);
+        const stage = Math.min(5, Math.floor(progress * 5) + 1);
+
+        story.dataset.stage = String(stage);
+        story.style.setProperty("--story-progress", progress.toFixed(4));
+        story.style.setProperty("--loose", (1 - structure).toFixed(4));
+        story.style.setProperty("--structure", structure.toFixed(4));
+        story.style.setProperty("--design", design.toFixed(4));
+        story.style.setProperty("--sharpen", sharpen.toFixed(4));
+        story.style.setProperty("--finish", finish.toFixed(4));
+        story.style.setProperty("--tilt-x", `${mix(56, 0, finish).toFixed(2)}deg`);
+        story.style.setProperty("--tilt-y", `${mix(-22, 0, finish).toFixed(2)}deg`);
+        story.style.setProperty("--turn", `${mix(43, 0, finish).toFixed(2)}deg`);
       }
+
       function schedule() {
         if (!frame) frame = window.requestAnimationFrame(update);
       }
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (isIntersecting) visible.add(target as HTMLElement);
-          else visible.delete(target as HTMLElement);
-        });
-        schedule();
-      });
-      scenes.forEach((scene) => observer.observe(scene));
+
+      const observer = new IntersectionObserver(([entry]) => {
+        active = entry.isIntersecting;
+        if (active) schedule();
+      }, { rootMargin: "25% 0px" });
+
+      observer.observe(story);
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
+      update();
+
       cleanup = () => {
         observer.disconnect();
         window.cancelAnimationFrame(frame);
         window.removeEventListener("scroll", schedule);
         window.removeEventListener("resize", schedule);
-        scenes.forEach((scene) => scene.style.removeProperty("--progress"));
+        story.removeAttribute("data-stage");
+        ["--story-progress", "--loose", "--structure", "--design", "--sharpen", "--finish", "--tilt-x", "--tilt-y", "--turn"]
+          .forEach((property) => story.style.removeProperty(property));
       };
     }
+
     configure();
     preference.addEventListener("change", configure);
     return () => {
@@ -56,5 +81,6 @@ export function ScrollMotion() {
       preference.removeEventListener("change", configure);
     };
   }, []);
+
   return null;
 }

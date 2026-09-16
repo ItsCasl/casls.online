@@ -1,24 +1,31 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/arrow";
+
 import { site } from "@/content/site";
 
-export function Wordmark() {
-  return <span className="wordmark-text">casls<span className="wordmark-dot">.</span>online</span>;
+export function BrandLogo() {
+  return (
+    <Image
+      className="brand-logo-image"
+      src="/casls-logo.png"
+      alt=""
+      width={600}
+      height={402}
+      priority
+      sizes="(max-width: 600px) 104px, 132px"
+    />
+  );
 }
 
 export function SiteHeader() {
   return (
-    <header className="site-header">
-      <Link className="wordmark" href="/" aria-label={site.name + " — Startseite"}>
-        <Wordmark />
+    <header className="site-header section-pad">
+      <Link className="brand-logo" href="/" aria-label={`${site.name} — Startseite`}>
+        <BrandLogo />
       </Link>
-      <nav aria-label="Hauptnavigation">
-        {site.navigation.map((item) => (
-          <a key={item.href} href={item.href} className={item.className}>
-            {item.label}{item.className === "nav-contact" && <Arrow />}
-          </a>
-        ))}
-      </nav>
+      <a className="header-connection" href={site.links.dataAndStrategy}>
+        {site.header.dataAndStrategy}<span aria-hidden="true">↗</span>
+      </a>
     </header>
   );
 }

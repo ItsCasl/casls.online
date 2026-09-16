@@ -18,14 +18,15 @@ Design-Ansicht unter `http://localhost:3000/style-tile`.
 ## Gestalterische Grundlage
 
 [Style Tile und Visual Story](design/STYLE-TILE.md) dokumentieren Farb-Tokens,
-Typografie, Komponenten, Materialien und Scroll-Pacing. Die Referenz wurde vor
-der Landingpage angelegt. Die fünf Akte sind Statement, Shift, Proof, Method
-und Invitation.
+Typografie, Komponenten, Materialien und Scroll-Pacing. Die fünf Zustände der
+zentralen Form sind Verstehen, Strukturieren, Gestalten, Schärfen und der
+fertige Auftritt.
 
 - `src/content/site.ts`: zentrale deutschsprachige Website-Texte und Linkziele.
 - `src/app/tokens.css`: Farben, Materialfarben, Schriftfamilien und Seitenränder.
 - `src/app/globals.css`: Layout, Komponenten, responsive und reduzierte Bewegung.
-- `src/components/light-sheets.tsx`: dekoratives Lichtblatt aus fünf CSS-Ebenen.
+- `src/components/product-object.tsx`: Ebenenobjekt und statische Zustandsbilder.
+- `src/components/product-story.tsx`: fünf Kapitel mit einem gemeinsamen Objekt.
 - `src/components/scroll-motion.tsx`: einzige eigene Client-Komponente.
 - `src/components/case-study.tsx`: austauschbare Vorschau und native Detailansicht.
 - `src/app/style-tile/page.tsx`: Design-Ansicht mit echten Website-Komponenten
@@ -39,16 +40,17 @@ Formular-Backend oder Tracking.
 ## Scroll-Verhalten
 
 Der Browser behält die native Scrollrichtung und die Anker-Navigation. Ab
-901 px Breite bleiben die Materialkomposition im zweiten Akt und die
-Methodeneinleitung zeitweise per CSS sticky stehen. Ein IntersectionObserver
-begrenzt die Scroll-Berechnungen auf sichtbare Szenen; requestAnimationFrame
-aktualisiert nur CSS-Variablen für die dekorativen Transformationen.
+901 px Breite bleibt dasselbe Ebenenobjekt über fünf großzügige Kapitel
+gepinnt. Ein IntersectionObserver begrenzt die Scroll-Berechnungen auf die
+sichtbare Story; requestAnimationFrame aktualisiert ausschließlich
+CSS-Variablen für Ordnung, Oberfläche, Reduktion und finalen Frame.
 
 Bis 900 px Breite entfallen Pinning und JavaScript-Choreografie.
 `prefers-reduced-motion: reduce` deaktiviert Transformationen durch Scrollen,
-Transitions und Sticky-Phasen. Text wird niemals für Animationen ausgeblendet.
-Auch ohne JavaScript bleiben alle fünf Akte, Ankerlinks und das native
-`details` der Projektvorschau bedienbar.
+Transitions und Sticky-Phasen. Mobile und Reduced Motion zeigen stattdessen
+fünf ruhige, statische Zustandsbilder. Text wird niemals für Animationen
+ausgeblendet. Auch ohne JavaScript bleiben alle Kapitel, Ankerlinks und das
+native `details` der Projektvorschau bedienbar.
 
 ## Bewusste Platzhalter
 
@@ -58,9 +60,9 @@ Kundenarbeit. Ausgangspunkt, Ansatz und Einblicke müssen durch bestätigte
 Projektinformationen und freigegebene Medien ersetzt werden. Es gibt keine
 erfundenen Resultate oder Kundenstimmen.
 
-Der Kontakt-Button führt zum vorhandenen Kontaktbereich
-`https://casls.de/#contact` (öffentlicher Kontaktanker am 15.09.2026 geprüft).
-Es wurde keine neue Mailadresse oder Selbstbedienungsfunktion erfunden.
+Der Kontakt-Button öffnet direkt `mailto:the@casls.de`; es gibt kein Formular
+und keine Erfolgsmeldungs-Attrappe. Der Header verlinkt für Daten & Strategie
+auf `https://casls.de` und verwendet das vorhandene offizielle Casls-Logo.
 Die Seite ist aktuell deutsch; bei einer EN-Version gilt die Parität aus
 `AGENTS.md`.
 
