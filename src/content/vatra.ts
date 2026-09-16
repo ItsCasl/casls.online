@@ -1,103 +1,55 @@
-export type VatraImageAsset = {
+export type VatraCaptureAsset = {
   src: string;
   width: number;
   height: number;
-  alt: string;
 };
 
-type VatraRevealConfig = {
-  sourceLabel: string;
-  assets: {
-    tree: VatraImageAsset;
-    navigationReference: VatraImageAsset;
-    redVelvet: VatraImageAsset;
-    midnightDetail: VatraImageAsset;
-    classic: VatraImageAsset;
-    midnight: VatraImageAsset;
-    openingVideo: string | null;
-  };
-  stages: ReadonlyArray<{
-    number: string;
-    id: string;
-    label: string;
-    availability: "casls" | "source";
-  }>;
-  page: {
-    brand: string;
-    navigation: ReadonlyArray<string>;
-    heroTitle: string;
-    heroText: string;
-    modelTitle: string;
-    models: ReadonlyArray<string>;
-    processEyebrow: string;
-    processTitle: string;
-    processSteps: ReadonlyArray<string>;
-    ctaEyebrow: string;
-    ctaTitle: string;
-    sourceNote: string;
-  };
+export type VatraPreviewSection = {
+  id: string;
+  label: string;
+  desktopProgress: number;
+  mobileProgress: number;
 };
 
-export const vatraReveal: VatraRevealConfig = {
-  sourceLabel: "Vorhandenes Material aus dem Vatra-Snapshot",
-  assets: {
-    tree: {
-      src: "/vatra/vatra-tree.jpg",
-      width: 1672,
-      height: 941,
-      alt: "",
+export const vatraReveal = {
+  source: {
+    url: "https://vatrastudio.de/de",
+    label: "Aktueller öffentlicher Vatra-Auftritt",
+    capturedAt: "2026-09-16",
+    method: "Kanonische Browser-Captures aus echten Viewports",
+  },
+  captures: {
+    desktop: {
+      src: "/vatra/vatra-current-desktop.webp",
+      width: 1440,
+      height: 6209,
     },
-    navigationReference: {
-      src: "/vatra/vatra-navigation-reference.jpeg",
-      width: 1600,
-      height: 1121,
-      alt: "",
+    mobile: {
+      src: "/vatra/vatra-current-mobile.webp",
+      width: 390,
+      height: 11312,
     },
-    redVelvet: {
-      src: "/vatra/vatra-red-velvet.jpg",
-      width: 1067,
-      height: 1600,
-      alt: "",
-    },
-    midnightDetail: {
-      src: "/vatra/vatra-midnight-detail.jpg",
-      width: 1067,
-      height: 1600,
-      alt: "",
-    },
-    classic: {
-      src: "/vatra/vatra-classic.jpg",
-      width: 1600,
-      height: 1067,
-      alt: "",
-    },
-    midnight: {
-      src: "/vatra/vatra-midnight.jpg",
-      width: 1600,
-      height: 1067,
-      alt: "",
-    },
-    openingVideo: null,
+  } satisfies Record<"desktop" | "mobile", VatraCaptureAsset>,
+  storyPositions: {
+    2: { desktop: 0, mobile: 0 },
+    3: { desktop: 0.216, mobile: 0.197 },
+    4: { desktop: 0.402, mobile: 0.383 },
+    5: { desktop: 0, mobile: 0 },
   },
   stages: [
-    { number: "01", id: "casls", label: "Casls-Form", availability: "casls" },
-    { number: "02", id: "atmosphere", label: "Vatra-Material", availability: "source" },
-    { number: "03", id: "navigation", label: "Vatra-Oberfläche", availability: "source" },
-    { number: "04", id: "homepage", label: "Vatra-Startseite", availability: "source" },
-    { number: "05", id: "case", label: "Case-Ansicht", availability: "source" },
+    { number: "00", id: "listening", label: "Zuhören", availability: "casls" },
+    { number: "01", id: "perspectives", label: "Perspektiven", availability: "casls" },
+    { number: "02", id: "entry", label: "Vatra-Einstieg", availability: "source" },
+    { number: "03", id: "content", label: "Vatra-Inhalt", availability: "source" },
+    { number: "04", id: "process", label: "Vatra-Prozess", availability: "source" },
+    { number: "05", id: "site", label: "Vatra-Startansicht", availability: "source" },
   ],
-  page: {
-    brand: "Vatra Studio",
-    navigation: ["Start", "Modelle", "Verfügbare Unikate", "Über uns", "FAQ"],
-    heroTitle: "Der Tisch als Mittelpunkt.",
-    heroText: "Ihr individuell gefertigter Massivholztisch aus ausgewähltem und zertifiziertem Holz.",
-    modelTitle: "Unsere Tische",
-    models: ["Klassiker Classic", "Midnight Current", "Red Velvet"],
-    processEyebrow: "Entstehung",
-    processTitle: "So entsteht Ihr Tisch",
-    processSteps: ["Auswahl im Wald", "Sägeprozess", "Abstimmung", "Trocknung", "Endfertigung", "Lieferung"],
-    ctaEyebrow: "Individuelle Fertigung",
-    ctaTitle: "Haben Sie schon eine Vorstellung?",
-    sourceNote: "Vorschau aus vorhandenen Vatra-Startseiteninhalten und Originalmedien.",
-  },
-};
+  previewSections: [
+    { id: "start", label: "Start", desktopProgress: 0, mobileProgress: 0 },
+    { id: "warum-vatra", label: "Warum Vatra", desktopProgress: 0.216, mobileProgress: 0.197 },
+    { id: "entstehung", label: "Entstehung", desktopProgress: 0.402, mobileProgress: 0.383 },
+    { id: "modelle", label: "Modelle", desktopProgress: 0.653, mobileProgress: 0.576 },
+    { id: "lieferung", label: "Lieferung", desktopProgress: 0.874, mobileProgress: 0.809 },
+    { id: "anfrage", label: "Anfrage", desktopProgress: 0.983, mobileProgress: 0.901 },
+  ] satisfies ReadonlyArray<VatraPreviewSection>,
+} as const;

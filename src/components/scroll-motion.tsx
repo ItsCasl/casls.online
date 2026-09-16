@@ -22,45 +22,57 @@ function activeChapter(rects: DOMRect[], anchor: number) {
 // opacity. The complete reading order remains available without JavaScript.
 export function ScrollMotion() {
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 901px)");
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const mobileCapture = window.matchMedia("(max-width: 760px)");
     let cleanup = () => {};
 
     function configure() {
       cleanup();
-      if (!preference.matches) return;
 
       const story = document.querySelector<HTMLElement>("[data-product-story]");
-      const method = document.querySelector<HTMLElement>("[data-method-story]");
       const caseStory = document.querySelector<HTMLElement>("[data-case-scroll]");
       const chapters = story ? Array.from(story.querySelectorAll<HTMLElement>("[data-story-chapter]")) : [];
-      const methodSteps = method ? Array.from(method.querySelectorAll<HTMLElement>("[data-method-step]")) : [];
+      const caseAnchors = caseStory ? Array.from(caseStory.querySelectorAll<HTMLElement>("[data-case-anchor]")) : [];
+      const caseNavigation = caseStory ? Array.from(caseStory.querySelectorAll<HTMLElement>("[data-case-nav]")) : [];
+      const productActive = motionPreference.matches && desktop.matches && story !== null && chapters.length > 0;
+      const caseActive = motionPreference.matches && caseStory !== null && caseAnchors.length > 0;
 
-      if (!story || chapters.length === 0 || !method || methodSteps.length === 0 || !caseStory) return;
-      const storyElement: HTMLElement = story;
-      const methodElement: HTMLElement = method;
-      const caseElement: HTMLElement = caseStory;
+      if (!productActive && !caseActive) return;
 
+      const storyElement = story;
+      const caseElement = caseStory;
       let frame = 0;
 
       function updateProductStory() {
+        if (!productActive || !storyElement) return;
+
         const anchor = window.innerHeight * 0.5;
         const chapterRects = chapters.map((chapter) => chapter.getBoundingClientRect());
         const activeIndex = activeChapter(chapterRects, anchor);
         const activeRect = chapterRects[activeIndex];
         const chapterProgress = clamp((anchor - activeRect.top) / activeRect.height);
         const progress = clamp((activeIndex + chapterProgress) / chapters.length);
-        const structure = phase(progress, 0.14, 0.38);
-        const design = phase(progress, 0.34, 0.58);
+        const structure = phase(progress, 0.16, 0.38);
+        const design = phase(progress, 0.35, 0.59);
         const sharpen = phase(progress, 0.54, 0.78);
-        const finish = phase(progress, 0.76, 0.98);
-        const stage = activeIndex + 1;
-        const vatra2 = stage > 2 ? 1 : stage === 2 ? phase(chapterProgress, 0, 0.28) : 0;
+        const stage = activeIndex;
+        const finish = stage < 4 ? 0 : stage === 4 ? phase(chapterProgress, 0.48, 0.82) : 1;
+        const vatra2 = stage > 2 ? 1 : stage === 2 ? phase(chapterProgress, 0, 0.3) : 0;
         const vatra3 = stage > 3 ? 1 : stage === 3 ? phase(chapterProgress, 0, 0.34) : 0;
-        const vatra4 = stage > 4 ? 1 : stage === 4 ? phase(chapterProgress, 0, 0.42) : 0;
-        const vatra5 = stage === 5 ? phase(chapterProgress, 0.06, 0.58) : 0;
+        const vatra4 = stage > 4 ? 1 : stage === 4 ? phase(chapterProgress, 0.05, 0.48) : 0;
+        const vatra5 = stage >= 5 ? 1 : 0;
+        const developingPosition = mix(0.216, 0.402, phase(chapterProgress, 0.06, 0.48));
+        const vatraScroll = stage < 3
+          ? 0
+          : stage === 3
+            ? 0.216 * phase(chapterProgress, 0.08, 0.84)
+            : stage === 4
+              ? mix(developingPosition, 0, phase(chapterProgress, 0.55, 0.82))
+              : 0;
 
         storyElement.dataset.stage = String(stage);
-        storyElement.dataset.vatraStage = stage === 1 ? "0" : String(stage);
+        storyElement.dataset.vatraStage = stage >= 2 ? String(stage) : "0";
         storyElement.style.setProperty("--story-progress", progress.toFixed(4));
         storyElement.style.setProperty("--chapter-progress", chapterProgress.toFixed(4));
         storyElement.style.setProperty("--loose", (1 - structure).toFixed(4));
@@ -75,35 +87,39 @@ export function ScrollMotion() {
         storyElement.style.setProperty("--vatra-3", vatra3.toFixed(4));
         storyElement.style.setProperty("--vatra-4", vatra4.toFixed(4));
         storyElement.style.setProperty("--vatra-5", vatra5.toFixed(4));
-        storyElement.style.setProperty("--vatra-scroll", phase(chapterProgress, 0.12, 0.94).toFixed(4));
+        storyElement.style.setProperty("--vatra-scroll", vatraScroll.toFixed(4));
       }
 
       function updateCasePreview() {
+        if (!caseActive || !caseElement) return;
+
         const rect = caseElement.getBoundingClientRect();
         const distance = Math.max(1, rect.height - window.innerHeight);
-        caseElement.style.setProperty("--case-preview-progress", clamp(-rect.top / distance).toFixed(4));
-      }
+        const progress = clamp(-rect.top / distance);
+        let activeId = caseAnchors[0].dataset.caseAnchor ?? "start";
 
-      function updateCollaboration() {
-        const anchor = window.innerHeight * 0.52;
-        const stepRects = methodSteps.map((step) => step.getBoundingClientRect());
-        const activeIndex = activeChapter(stepRects, anchor);
-        const activeRect = stepRects[activeIndex];
-        const localProgress = clamp((anchor - activeRect.top) / activeRect.height);
-        const progress = clamp((activeIndex + localProgress) / methodSteps.length);
+        caseAnchors.forEach((anchor) => {
+          const configuredProgress = mobileCapture.matches
+            ? anchor.dataset.caseProgressMobile
+            : anchor.dataset.caseProgressDesktop;
+          const anchorProgress = Number(configuredProgress ?? 0);
+          if (progress + 0.002 >= anchorProgress) activeId = anchor.dataset.caseAnchor ?? activeId;
+        });
 
-        methodElement.dataset.collaborationStage = String(activeIndex + 1);
-        methodElement.style.setProperty("--collaboration-progress", progress.toFixed(4));
-        methodElement.style.setProperty("--collaboration-meet", phase(progress, 0.04, 0.54).toFixed(4));
-        methodElement.style.setProperty("--collaboration-align", phase(progress, 0.28, 0.76).toFixed(4));
-        methodElement.style.setProperty("--collaboration-resolve", phase(progress, 0.62, 0.96).toFixed(4));
+        caseElement.dataset.caseSection = activeId;
+        caseElement.style.setProperty("--case-preview-progress", progress.toFixed(4));
+        caseNavigation.forEach((item) => {
+          const isActive = item.dataset.caseNav === activeId;
+          item.classList.toggle("is-active", isActive);
+          if (isActive) item.setAttribute("aria-current", "true");
+          else item.removeAttribute("aria-current");
+        });
       }
 
       function update() {
         frame = 0;
         updateProductStory();
         updateCasePreview();
-        updateCollaboration();
       }
 
       function schedule() {
@@ -118,22 +134,28 @@ export function ScrollMotion() {
         window.cancelAnimationFrame(frame);
         window.removeEventListener("scroll", schedule);
         window.removeEventListener("resize", schedule);
-        storyElement.dataset.stage = "1";
-        storyElement.dataset.vatraStage = "0";
-        methodElement.dataset.collaborationStage = "1";
-        ["--story-progress", "--chapter-progress", "--loose", "--structure", "--design", "--sharpen", "--finish", "--tilt-x", "--tilt-y", "--turn", "--vatra-2", "--vatra-3", "--vatra-4", "--vatra-5", "--vatra-scroll"]
-          .forEach((property) => storyElement.style.removeProperty(property));
-        ["--collaboration-progress", "--collaboration-meet", "--collaboration-align", "--collaboration-resolve"]
-          .forEach((property) => methodElement.style.removeProperty(property));
-        caseElement.style.removeProperty("--case-preview-progress");
+
+        if (storyElement) {
+          storyElement.dataset.stage = "0";
+          storyElement.dataset.vatraStage = "0";
+          ["--story-progress", "--chapter-progress", "--loose", "--structure", "--design", "--sharpen", "--finish", "--tilt-x", "--tilt-y", "--turn", "--vatra-2", "--vatra-3", "--vatra-4", "--vatra-5", "--vatra-scroll"]
+            .forEach((property) => storyElement.style.removeProperty(property));
+        }
+
+        if (caseElement) {
+          caseElement.dataset.caseSection = "start";
+          caseElement.style.removeProperty("--case-preview-progress");
+        }
       };
     }
 
     configure();
-    preference.addEventListener("change", configure);
+    motionPreference.addEventListener("change", configure);
+    desktop.addEventListener("change", configure);
     return () => {
       cleanup();
-      preference.removeEventListener("change", configure);
+      motionPreference.removeEventListener("change", configure);
+      desktop.removeEventListener("change", configure);
     };
   }, []);
 

@@ -1,7 +1,6 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { VatraPagePreview, VatraReveal } from "@/components/vatra-reveal";
+import { VatraCapture, VatraReveal } from "@/components/vatra-reveal";
 import { site } from "@/content/site";
 import { vatraReveal } from "@/content/vatra";
 
@@ -42,9 +41,9 @@ export function ProductObject({ final = false }: { final?: boolean }) {
                 </div>
                 <div className="interface-body">
                   <div className="concept-interface">
-                    <p>Vatra Studio</p>
-                    <strong>Geplanter<br /><em>Showcase.</em></strong>
-                    <span>Inhalte nach Prüfung und Freigabe</span>
+                    <p>Ausgangspunkt</p>
+                    <strong>Zuhören.<br /><em>Dann formen.</em></strong>
+                    <span>Material · Gespräch · Kontext</span>
                   </div>
                   <VatraReveal />
                 </div>
@@ -55,7 +54,7 @@ export function ProductObject({ final = false }: { final?: boolean }) {
       </div>
       <span className="object-index">
         {site.story.stages.map((stage, index) => (
-          <span className={`status-stage-${index + 1}`} key={stage.id}>{stage.objectStatus}</span>
+          <span className={`status-stage-${index}`} key={stage.id}>{stage.objectStatus}</span>
         ))}
       </span>
     </div>
@@ -63,22 +62,19 @@ export function ProductObject({ final = false }: { final?: boolean }) {
 }
 
 export function StageDiagram({ stage }: { stage: number }) {
-  const content = site.story.stages[stage - 1];
-  const stageAsset = stage === 2
-    ? vatraReveal.assets.tree
-    : stage === 3
-      ? vatraReveal.assets.navigationReference
-      : vatraReveal.assets.redVelvet;
+  const content = site.story.stages[stage];
+  const captureProgress = stage >= 2
+    ? vatraReveal.storyPositions[stage as keyof typeof vatraReveal.storyPositions]
+    : null;
 
   return (
     <div className={`stage-diagram stage-diagram-${stage}`} aria-hidden="true">
       <div className="stage-diagram-planes">
         {[0, 1, 2, 3, 4].map((layer) => <span key={layer} style={{ "--mini-layer": layer } as CSSProperties} />)}
       </div>
-      {stage >= 2 && stage <= 4 ? (
-        <div className="stage-diagram-vatra"><Image src={stageAsset.src} alt="" fill sizes="70vw" /></div>
+      {captureProgress ? (
+        <div className="stage-diagram-vatra"><VatraCapture progress={captureProgress} /></div>
       ) : null}
-      {stage === 5 ? <div className="stage-diagram-page"><VatraPagePreview /></div> : null}
       <small className="stage-diagram-status">{content.objectStatus}</small>
       <small className="stage-diagram-count">{content.counter}</small>
     </div>

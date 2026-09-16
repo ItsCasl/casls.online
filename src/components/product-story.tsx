@@ -4,13 +4,13 @@ import { site } from "@/content/site";
 
 export function ProductStory() {
   return (
-    <section className="product-story" data-product-story data-stage="1" data-vatra-stage="0" aria-labelledby="hero-title">
+    <section className="product-story" data-product-story data-stage="0" data-vatra-stage="0" aria-labelledby="hero-title">
       <div className="story-stage section-pad" aria-hidden="true">
         <div className="story-object"><ProductObject /></div>
         <div className="story-progress">
           <span className="story-stage-status">
             {site.story.stages.map((stage, index) => (
-              <span className={`status-stage-${index + 1}`} key={stage.id}>{stage.objectStatus}</span>
+              <span className={`status-stage-${index}`} key={stage.id}>{stage.objectStatus}</span>
             ))}
           </span>
           <span className="progress-line">
@@ -18,7 +18,7 @@ export function ProductStory() {
           </span>
           <span className="story-stage-count">
             {site.story.stages.map((stage, index) => (
-              <span className={`status-stage-${index + 1}`} key={stage.id}>{stage.counter}</span>
+              <span className={`status-stage-${index}`} key={stage.id}>{stage.counter}</span>
             ))}
           </span>
         </div>
@@ -27,10 +27,10 @@ export function ProductStory() {
       <div className="story-chapters section-pad">
         {site.story.stages.map((stage, index) => (
           <article
-            className={`story-chapter story-chapter-${index + 1}`}
+            className={`story-chapter story-chapter-${index}`}
             id={stage.id}
             data-story-chapter
-            data-stage-index={index + 1}
+            data-stage-index={index}
             key={stage.title}
           >
             <div className="story-copy">
@@ -47,7 +47,7 @@ export function ProductStory() {
                   <p>{stage.text}</p>
                 </>
               )}
-              <StageDiagram stage={index + 1} />
+              <StageDiagram stage={index} />
             </div>
           </article>
         ))}

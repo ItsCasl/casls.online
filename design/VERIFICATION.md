@@ -11,26 +11,35 @@ Nutzeränderung in `next-env.d.ts` während des Build-Laufs unangetastet.
 | Next.js Production-Build | Exit 0; Landingpage und Style Tile statisch vorgerendert |
 | `git diff --check` | Ohne Whitespace-Fehler |
 | Chromium bei 375 / 768 / 1024 / 1440 px | Kein horizontaler Überlauf; exakte H1 vorhanden; Logo geladen |
-| Scroll Story vorwärts | Kapitelstatus, Mikrozeile und Zähler exakt in 01 → 02 → 03 → 04 → 05 synchron |
-| Scroll Story rückwärts | Identische Statusfolge 05 → 04 → 03 → 02 → 01 |
-| Direkte Kapitel-Sprünge | `#strukturieren` zeigt sofort 02; `#showcase` sofort 05 |
+| Scroll Story vorwärts | Kapitelstatus, Mikrozeile und Zähler exakt in 00 → 01 → 02 → 03 → 04 → 05 synchron |
+| Scroll Story rückwärts | Identische Statusfolge 05 → 04 → 03 → 02 → 01 → 00 |
+| Direkte Kapitel-Sprünge | `#verdichten` zeigt Zustand 02 |
 | Fortschrittslinie | Aktives Segment bewegt sich innerhalb des Kapitels; diskreter Wechsel an der Kapitelgrenze |
-| Vatra-Reveal | Zustand 01 ohne Vatra; Waldmotiv ab 02, Navigation ab 03, Seitenansicht ab 04/05; vorwärts und rückwärts korrekt |
-| Vatra-Showcase | Native Seitenbewegung bei 0 / 50 / 98 % geprüft; drei unterschiedliche Positionen, Maske ohne inneren Scrollbereich |
-| Zusammenarbeit | Vier diskrete Prozesszustände vorwärts, 03 → 02 → 01 rückwärts und vollständiger Endzustand geprüft |
-| Mobile | Kein Pinning; fünf statische Zustandsbilder vollständig sichtbar |
-| Responsive 375 / 768 / 1024 / 1440 px | Kein horizontaler Überlauf; Showcase ab Desktop sticky, auf Mobile statisch |
+| Vatra-Quelle | Öffentliche Seite `https://vatrastudio.de/de` geprüft; Live-Einbettung möglich, wegen Cross-Origin-Steuerung und externer Laufzeitabhängigkeit bewusst nicht verwendet |
+| Kanonische Captures | Desktop 1440 × 6209 und Mobile 390 × 11312; beide aus echten, gescrollten Browser-Viewports zusammengesetzt und lokal unverändert verwendet |
+| Vatra-Reveal | Zustände 00/01 ohne Vatra; 02/03/04 mit realen Ausschnitten derselben kanonischen Quelle; 05 mit aktuellem Einstieg; vorwärts und rückwärts korrekt |
+| Docking 04 → 05 | Vor der Kapitelgrenze finaler Maßstab, Position und Rotation erreicht; Kapitel 05 hält stabil; rückwärts bleibt der Frame zunächst geschlossen und löst sich erst nach Verlassen der Docking-Zone |
+| Vatra-Showcase | Einstieg, Warum Vatra, Entstehung, Modelle, Lieferung und Anfrage an gemessenen realen Seitenpositionen geprüft; unterschiedliche Capture-Positionen, Maske ohne inneren Scrollbereich |
+| Preview-Navigation | Start, Modelle und Anfrage per nativem Anker geprüft; aktiver Eintrag folgt dem Ziel |
+| Mobile | Kein Produkt-Pinning; sechs statische Zustandsbilder im Lesefluss |
+| Responsive 375 / 768 / 1024 / 1440 px sowie 812 × 375 quer | Kein horizontaler Überlauf; Showcase sticky; Preview-Anker und aktive Navigation synchron |
 | `prefers-reduced-motion: reduce` | Kein Produkt-, Showcase- oder Prozess-Pinning; statische Endzustände vollständig sichtbar |
 | Casls.de-Link und Kontakt | Korrekte Ziele; beide im Browser fokussierbar; zwei direkte Mail-Kontaktwege |
 | JavaScript-Laufzeitfehler / schwere Browserlogs | 0 / 0 |
-| Visuelle Sichtprüfung | Zustände 02–05, Showcase-Mitte/-Ende und Kooperation Anfang/Mitte/Ende geprüft |
+| Vatra-Medien | Ausschließlich die zwei kanonischen aktuellen Captures geladen; keine rekonstruierten Vatra-Knoten oder Referenzen auf alte Assets |
+| Direkter Browservergleich | Öffentliche Vatra-Seite neben Casls Online bei Einstieg, Prozess und Lieferung geprüft; Hero, Navigation, Bildkomposition, Prozesskarten, Lieferungsbereich und Typografie stimmen als Capture-Ausschnitte überein |
+| Visuelle Sichtprüfung | Docking und Zustand 05 sowie Showcase-Einstieg, -Entstehung, -Lieferung, -Anfrage und Mobile geprüft |
 
 ## Grenzen
 
 - Chromium lokal geprüft; kein vollständiger Safari-, Firefox- oder
   Realgeräte-Test und kein vollständiger Accessibility-Audit.
 - Keine Feldmessung von Core Web Vitals oder produktiven Nutzungsdaten.
-- Vatra Studio bleibt ein ausdrücklich geplanter Showcase. Die Vorschau setzt
-  vorhandene Inhalte und Originalmedien zusammen, ist aber keine veröffentlichte
-  Case Study und enthält keine behaupteten Resultate.
+- Die lokalen Captures sind ein kontrollierter Stand vom 16.09.2026 und
+  aktualisieren sich bewusst nicht automatisch mit der öffentlichen Seite.
+  Eine spätere Inhaltsänderung auf Vatra erfordert neue kontrollierte Captures.
+- Der im Capture sichtbare Browser-Scrollbar ist Teil der pixelgetreuen Quelle;
+  der Casls-Frame selbst besitzt keinen interaktiven inneren Scrollbereich.
+- Vatra Studio bleibt ein ausdrücklich geplanter Showcase. Die Vorschau ist
+  keine veröffentlichte Case Study und enthält keine behaupteten Resultate.
 - Es wurde weder deployt noch gepusht.

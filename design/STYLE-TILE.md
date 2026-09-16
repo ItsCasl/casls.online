@@ -17,8 +17,8 @@ die Website.
 | `--line` | `#514d46` | Trennlinien auf dunklem Grund |
 
 Creme bleibt die primäre Schriftfarbe auf dunklen Flächen. Blau trägt die
-Produktwerdung; im Vatra-Reveal übernimmt die vorhandene Braun- und Waldwelt
-schrittweise die zentrale Fläche.
+Produktwerdung; im Vatra-Reveal übernimmt ausschließlich die visuelle Welt des
+kanonischen aktuellen Vatra-Captures schrittweise die zentrale Fläche.
 
 ## Typografie
 
@@ -38,68 +38,66 @@ Tastaturfokus und mindestens 44 px Bedienhöhe.
 
 ## Materialien, Formen und Bewegung
 
-Fünf rechteckige CSS-Ebenen bilden eine einzige wiedererkennbare Form. Ihre
+Mehrere rechteckige CSS-Ebenen bilden eine einzige wiedererkennbare Form. Ihre
 Position, Ordnung, Oberfläche, Deckkraft und räumliche Neigung werden direkt
 aus der nativen Scrollposition abgeleitet:
 
-1. lose, transparente Fragmente;
-2. ausgerichtete Ebenen mit gemeinsamem Raster;
-3. farbige Oberfläche mit Typografie;
-4. reduzierte, stabilisierte Zentralfläche;
-5. einzelner, flacher Website-Frame.
+0. Zuhören: offener, räumlicher Ausgangspunkt;
+1. Perspektiven sammeln: lose, transparente Fragmente;
+2. Verdichten: ausgerichtete Ebenen mit gemeinsamem Raster;
+3. Gestalten: farbige Oberfläche mit Typografie;
+4. Schärfen: reduzierte, stabilisierte Zentralfläche;
+5. der fertige Auftritt: vor Kapitelbeginn bereits eingerasteter, flacher Website-Frame.
 
-Nur die fünf Kapitel der Produktwerdung verwenden ein gepinntes Objekt. Die
+Nur die sechs Kapitel der Produktwerdung verwenden ein gepinntes Objekt. Die
 Scrollrichtung bleibt nativ. Beim Rückwärtsscrollen werden dieselben Zustände
-deterministisch rückwärts durchlaufen. Mobile und `prefers-reduced-motion`
-zeigen fünf statische Zustandsbilder im normalen Lesefluss.
+deterministisch rückwärts durchlaufen. Mobile zeigt sechs reduzierte
+Zustandsbilder im normalen Lesefluss. `prefers-reduced-motion` zeigt den
+stabilen, fertig eingerasteten Endzustand ohne choreografierte Transformation.
 
 Der technische Kapitelstatus wird aus dem Kapitel ermittelt, das die
 Viewport-Mitte schneidet. Linker Status, rechter Zähler und die Mikrozeile am
-Objekt wechseln gemeinsam in fünf diskrete Zustände; nur das aktive Segment
+Objekt wechseln gemeinsam in sechs diskrete Zustände; nur das aktive Segment
 der Fortschrittslinie bewegt sich innerhalb eines Kapitels kontinuierlich.
 
 ## Beispiel-Case-Study
 
-Vatra beginnt bereits in Zustand 02 innerhalb derselben Objektfläche:
-atmosphärisches Waldmotiv, vorhandene Navigationsreferenz, eine zunehmend klare
-Startseitenkomposition und schließlich die vollständige Case-Vorschau. Die
-vertikale Ansicht setzt ausschließlich tatsächlich vorhandene Vatra-Texte und
-Originalbilder ein. Im Showcase wandert sie mit dem nativen Seitenscroll durch
-einen maskierten Browserframe; sie besitzt keinen eigenen Scrollbereich. Die
-zentrale Konfiguration liegt in `src/content/vatra.ts`. Es werden keine
-Funktionen, Projektergebnisse, Kundenaussagen oder unbestätigten Fakten
-behauptet.
+Vatra beginnt in Zustand 02 innerhalb derselben Objektfläche. Alle sichtbaren
+Vatra-Zustände sind Ausschnitte derselben kanonischen Desktop- bzw.
+Mobile-Aufnahme des aktuellen öffentlichen Auftritts vom 16.09.2026. Es gibt
+keine nachgebauten Vatra-Komponenten, approximierte Navigation, neu
+kombinierten Medien oder historischen Varianten.
 
-## Kooperationsobjekt
-
-Die Zusammenarbeit wiederholt die Raute bewusst nicht. Eine warme, organische
-Perspektive und eine blaue, rasterbasierte Perspektive starten getrennt,
-rücken entlang der vier Prozessschritte zusammen und richten sich gegenseitig
-aus. Erst im Endzustand spannt sich zwischen ihnen eine präzise digitale
-Fläche auf. Mobile und Reduced Motion zeigen diesen lesbaren Endzustand ohne
-3D-Choreografie.
+Im Showcase wandert dieselbe vertikale Capture-Quelle mit dem nativen
+Seitenscroll durch einen maskierten Browserframe; sie besitzt keinen eigenen
+Scrollbereich. Die Preview-Navigation basiert auf im aktuellen Auftritt
+gemessenen Positionen für Einstieg, Warum Vatra, Entstehung, Modelle,
+Lieferung und Anfrage. Die zentrale Konfiguration liegt in
+`src/content/vatra.ts`. Es werden keine Funktionen, Projektergebnisse,
+Kundenaussagen oder unbestätigten Fakten behauptet.
 
 ## Visual Story
 
 | Scene | Visual story | Website copy |
 | --- | --- | --- |
-| 01 — Verstehen | Transparente, versetzte Ebenen, Linien und räumliche Fragmente. | Ich höre zu, bevor ich gestalte. |
-| 02 — Strukturieren | Die Ebenen richten sich aus; ein echtes Vatra-Waldmotiv tritt fragmentarisch ein. | Gemeinsam klären wir, was sichtbar werden soll. |
-| 03 — Gestalten | Die vorhandene Vatra-Navigation macht die Oberfläche lesbar. | Ich entwickle Sprache, Farbe, Typografie und Bewegung. |
-| 04 — Schärfen | Die Startseitenkomposition wird fast vollständig und die äußeren Ebenen verlieren Gewicht. | Ich prüfe jedes Detail und entferne Unnötiges. |
-| 05 — Der fertige Auftritt | Dieselbe Form schließt sich zur vollständigen Vatra-Referenzansicht. | Aus vielen Entscheidungen wird ein präziser digitaler Rahmen. |
+| 00 — Zuhören | Ein offener Raum aus Material, Linien und ersten Beziehungen. | Ich spreche mit Ihnen über Ihr Geschäft, Ihre Menschen und den Kontext. Was soll bleiben? Was soll sich verändern? |
+| 01 — Perspektiven sammeln | Transparente, versetzte Ebenen machen unterschiedliche Blickwinkel sichtbar. | Ich sammle, was Ihr Geschäft prägt — und was der Auftritt künftig leisten soll. |
+| 02 — Verdichten | Ein echter Ausschnitt des aktuellen Vatra-Einstiegs tritt fragmentarisch ein. | Gemeinsam klären wir, was sichtbar werden soll. Aus losen Ebenen entstehen Hierarchie, Rhythmus und eine klare Komposition. |
+| 03 — Gestalten | Ein echter aktueller UI-/Inhaltsausschnitt macht den digitalen Rahmen lesbar. | Ich entwickle Sprache, Farbe, Typografie und Bewegung als zusammenhängende Oberfläche. |
+| 04 — Schärfen | Ein weiterentwickelter Ausschnitt der aktuellen Seite wird sichtbar; die äußeren Ebenen verlieren Gewicht. | Ich prüfe jedes Detail und entferne Unnötiges. |
+| 05 — Der fertige Auftritt | Dieselbe Form ist vor der Überschrift vollständig zur aktuellen Vatra-Startansicht eingerastet. | Aus vielen Entscheidungen wird ein präziser digitaler Rahmen. |
 
 ## Scroll-Pacing
 
 | Szene | Aktive Distanz | Pinning / Textphasen | Mobile / Reduced Motion |
 | --- | --- | --- | --- |
-| Verstehen | ca. 1,1 Viewport-Höhen | Objekt gepinnt; Fragmente reagieren leicht auf den nativen Verlauf. | Statisches, deutlich aufgefächertes Zustandsbild. |
-| Strukturieren | ca. 1,1 Viewport-Höhen | Objekt bleibt dasselbe; Ebenen richten sich kontinuierlich aus. | Statisches, geordnetes Ebenenbild. |
+| Zuhören | ca. 1,1 Viewport-Höhen | Objekt gepinnt; der offene Ausgangspunkt reagiert leicht auf den nativen Verlauf. | Statisches, deutlich aufgefächertes Zustandsbild. |
+| Perspektiven sammeln | ca. 1,1 Viewport-Höhen | Fragmente und Blickwinkel bleiben offen und räumlich. | Statisches Fragmentbild. |
+| Verdichten | ca. 1,1 Viewport-Höhen | Objekt bleibt dasselbe; Ebenen richten sich kontinuierlich aus. | Statisches, geordnetes Ebenenbild. |
 | Gestalten | ca. 1,1 Viewport-Höhen | Raster, Farbe und Typografie treten schrittweise hervor. | Statische farbige Oberfläche. |
-| Schärfen | ca. 1,1 Viewport-Höhen | Äußere Ebenen verschwinden, Bewegung wird ruhiger. | Statische Zentralfläche mit reduzierten Ebenen. |
-| Fertiger Auftritt | ca. 1,9 Viewport-Höhen | Die Form kippt in die Fläche und öffnet die vollständige Vatra-Referenzansicht. | Statischer finaler Frame; normaler Lesefluss. |
+| Schärfen | ca. 1,1 Viewport-Höhen | Äußere Ebenen verschwinden; im letzten Fünftel richten sich Frame und Capture aus und schließen. | Statische Zentralfläche mit reduzierten Ebenen. |
+| Fertiger Auftritt | ca. 1,9 Viewport-Höhen | Der Frame ist vor der Leseposition bereits final positioniert und bleibt in einem ruhigen Hold. | Statischer finaler Frame; normaler Lesefluss. |
 | Vatra-Showcase | ca. 2,4 Viewport-Höhen | Der Browserframe bleibt im Abschnitt stehen; die vertikale Ansicht folgt dem Seitenscroll. | Vollständige statische Vorschau ohne inneren Scrollbereich. |
-| Zusammenarbeit | vier Prozessschritte | Zwei Perspektiven nähern sich, richten sich aus und bilden eine gemeinsame Fläche. | Ruhiger, vollständig lesbarer Endzustand. |
 
 ## Inhaltliche Grenzen
 
