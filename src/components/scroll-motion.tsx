@@ -6,14 +6,6 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const phase = (value: number, start: number, end: number) => clamp((value - start) / (end - start));
 const ease = (value: number) => value * value * (3 - 2 * value);
 const mix = (from: number, to: number, progress: number) => from + (to - from) * progress;
-const showcaseDesktopCycles = 2;
-const showcaseContentEnd = 0.94;
-const showcaseResetWindow = 0.035;
-
-function showcaseCaptureProgress(cycleProgress: number, cycleCount: number) {
-  if (cycleCount < 2) return cycleProgress;
-  return cycleProgress < showcaseContentEnd ? phase(cycleProgress, 0, showcaseContentEnd) : 1;
-}
 
 function activeChapter(rects: DOMRect[], anchor: number) {
   const visibleIndex = rects.findIndex((rect) => rect.top <= anchor && rect.bottom > anchor);
@@ -51,7 +43,29 @@ export function ScrollMotion() {
 
       const storyElement = story;
       const caseElement = caseStory;
+      const casePin = caseStory?.querySelector<HTMLElement>(".case-preview-pin");
+      const caseMask = caseStory?.querySelector<HTMLElement>(".case-window-body");
+      const caseImage = caseStory?.querySelector<HTMLImageElement>(".vatra-current-capture-expanded img");
+      let caseDistance = 1;
+      let captureTravel = 0;
+      let pinTop = 0;
       let frame = 0;
+
+      function measureCase() {
+        if (!caseActive || !caseElement || !casePin || !caseMask || !caseImage) return;
+        captureTravel = Math.max(0, caseImage.getBoundingClientRect().height - caseMask.clientHeight);
+        pinTop = parseFloat(getComputedStyle(casePin).top) || 0;
+        // One slow pass: at most 0.65 capture pixels per page-scroll pixel.
+        caseDistance = Math.max(window.innerHeight * 8, captureTravel / 0.65);
+        caseElement.style.height = `${casePin.offsetHeight + caseDistance}px`;
+        caseDistance = caseElement.offsetHeight - casePin.offsetHeight;
+        const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        caseAnchors.forEach((anchor) => {
+          const position = Number(mobileCapture.matches ? anchor.dataset.caseProgressMobile : anchor.dataset.caseProgressDesktop);
+          anchor.style.top = `${position * caseDistance - pinTop + scrollPadding}px`;
+        });
+        schedule();
+      }
 
       function updateProductStory() {
         if (!productActive || !storyElement) return;
@@ -105,23 +119,9 @@ export function ScrollMotion() {
         if (!caseActive || !caseElement) return;
 
         const rect = caseElement.getBoundingClientRect();
-        const distance = Math.max(1, rect.height - window.innerHeight);
-        const progress = clamp(-rect.top / distance);
-        const cycleCount = desktop.matches ? showcaseDesktopCycles : 1;
-        const sequencePosition = progress >= 1 ? cycleCount : progress * cycleCount;
-        const cycleProgress = progress >= 1 ? 1 : sequencePosition % 1;
-        const sequenceProgress = progress >= 1
-          ? 1
-          : showcaseCaptureProgress(cycleProgress, cycleCount);
-        const cycleIndex = Math.min(cycleCount - 1, Math.floor(sequencePosition));
-        const rawResetFade = cycleCount < 2 || progress <= 0 || progress >= 1
-          ? 1
-          : cycleIndex < cycleCount - 1 && cycleProgress > 1 - showcaseResetWindow
-            ? ease(phase(1 - cycleProgress, 0, showcaseResetWindow))
-            : cycleIndex > 0 && cycleProgress < showcaseResetWindow
-              ? ease(phase(cycleProgress, 0, showcaseResetWindow))
-              : 1;
-        const resetFade = rawResetFade < 0.01 ? 0 : rawResetFade;
+        // Exactly the sticky interval; bottom of the image meets the mask
+        // before the pin releases. No clock, easing, cycle or reset.
+        const sequenceProgress = clamp((pinTop - rect.top) / caseDistance);
         let activeId = caseAnchors[0].dataset.caseAnchor ?? "start";
 
         caseAnchors.forEach((anchor) => {
@@ -134,9 +134,7 @@ export function ScrollMotion() {
 
         caseElement.dataset.caseSection = activeId;
         caseElement.style.setProperty("--case-preview-progress", sequenceProgress.toFixed(4));
-        caseElement.style.setProperty("--case-preview-loop-opacity", resetFade.toFixed(4));
-        const frameDepth = Math.sin(sequenceProgress * Math.PI);
-        caseElement.style.setProperty("--case-frame-depth", frameDepth.toFixed(4));
+        caseElement.style.setProperty("--case-capture-y", `${-sequenceProgress * captureTravel}px`);
         caseNavigation.forEach((item) => {
           const isActive = item.dataset.caseNav === activeId;
           item.classList.toggle("is-active", isActive);
@@ -156,13 +154,21 @@ export function ScrollMotion() {
       }
 
       window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule, { passive: true });
+      window.addEventListener("resize", measureCase, { passive: true });
+      const caseObserver = new ResizeObserver(measureCase);
+      if (casePin) caseObserver.observe(casePin);
+      if (caseMask) caseObserver.observe(caseMask);
+      if (caseImage) caseObserver.observe(caseImage);
+      caseImage?.addEventListener("load", measureCase);
+      measureCase();
       update();
 
       cleanup = () => {
         window.cancelAnimationFrame(frame);
         window.removeEventListener("scroll", schedule);
-        window.removeEventListener("resize", schedule);
+        window.removeEventListener("resize", measureCase);
+        caseObserver.disconnect();
+        caseImage?.removeEventListener("load", measureCase);
 
         if (storyElement) {
           storyElement.dataset.stage = "0";
@@ -173,7 +179,9 @@ export function ScrollMotion() {
 
         if (caseElement) {
           caseElement.dataset.caseSection = "start";
-          ["--case-preview-progress", "--case-preview-loop-opacity", "--case-frame-depth"]
+          caseElement.style.removeProperty("height");
+          caseAnchors.forEach((anchor) => anchor.style.removeProperty("top"));
+          ["--case-preview-progress", "--case-capture-y"]
             .forEach((property) => caseElement.style.removeProperty(property));
         }
       };

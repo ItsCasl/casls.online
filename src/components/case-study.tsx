@@ -1,16 +1,6 @@
-import type { CSSProperties } from "react";
-
 import { VatraCapture } from "@/components/vatra-reveal";
 import { site } from "@/content/site";
 import { vatraReveal } from "@/content/vatra";
-
-type AnchorStyle = CSSProperties & {
-  "--case-anchor-position-desktop": string;
-  "--case-anchor-position-mobile": string;
-};
-
-const desktopAnchorFactor = ((520 - 100) / 520) * 0.94 / 2 * 100;
-const mobileAnchorFactor = ((360 - 100) / 360) * 100;
 
 export function CasePreview({ interactiveNavigation = false }: { interactiveNavigation?: boolean }) {
   return (
@@ -66,10 +56,6 @@ export function CaseStudy() {
             data-case-progress-mobile={section.mobileProgress}
             id={`vatra-preview-${section.id}`}
             key={section.id}
-            style={{
-              "--case-anchor-position-desktop": `calc(${section.desktopProgress * desktopAnchorFactor}% + 4svh + 24px)`,
-              "--case-anchor-position-mobile": `calc(${section.mobileProgress * mobileAnchorFactor}% + 4svh + 24px)`,
-            } as AnchorStyle}
           />
         ))}
         <div className="case-preview-pin"><CasePreview interactiveNavigation /></div>
