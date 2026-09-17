@@ -6,6 +6,14 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const phase = (value: number, start: number, end: number) => clamp((value - start) / (end - start));
 const ease = (value: number) => value * value * (3 - 2 * value);
 const mix = (from: number, to: number, progress: number) => from + (to - from) * progress;
+const showcaseDesktopCycles = 2;
+const showcaseContentEnd = 0.94;
+const showcaseResetWindow = 0.035;
+
+function showcaseCaptureProgress(cycleProgress: number, cycleCount: number) {
+  if (cycleCount < 2) return cycleProgress;
+  return cycleProgress < showcaseContentEnd ? phase(cycleProgress, 0, showcaseContentEnd) : 1;
+}
 
 function activeChapter(rects: DOMRect[], anchor: number) {
   const visibleIndex = rects.findIndex((rect) => rect.top <= anchor && rect.bottom > anchor);
@@ -99,18 +107,21 @@ export function ScrollMotion() {
         const rect = caseElement.getBoundingClientRect();
         const distance = Math.max(1, rect.height - window.innerHeight);
         const progress = clamp(-rect.top / distance);
-        const cycleCount = desktop.matches ? 2 : 1;
+        const cycleCount = desktop.matches ? showcaseDesktopCycles : 1;
         const sequencePosition = progress >= 1 ? cycleCount : progress * cycleCount;
-        const sequenceProgress = progress >= 1 ? 1 : sequencePosition % 1;
-        const cycleProgress = sequencePosition % 1;
-        const cycleIndex = Math.min(cycleCount - 1, Math.floor(sequencePosition));
-        const resetFade = cycleCount < 2 || progress <= 0 || progress >= 1
+        const cycleProgress = progress >= 1 ? 1 : sequencePosition % 1;
+        const sequenceProgress = progress >= 1
           ? 1
-          : cycleIndex < cycleCount - 1 && cycleProgress > 0.94
-            ? ease(phase(1 - cycleProgress, 0, 0.06))
-            : cycleIndex > 0 && cycleProgress < 0.06
-              ? ease(phase(cycleProgress, 0, 0.06))
+          : showcaseCaptureProgress(cycleProgress, cycleCount);
+        const cycleIndex = Math.min(cycleCount - 1, Math.floor(sequencePosition));
+        const rawResetFade = cycleCount < 2 || progress <= 0 || progress >= 1
+          ? 1
+          : cycleIndex < cycleCount - 1 && cycleProgress > 1 - showcaseResetWindow
+            ? ease(phase(1 - cycleProgress, 0, showcaseResetWindow))
+            : cycleIndex > 0 && cycleProgress < showcaseResetWindow
+              ? ease(phase(cycleProgress, 0, showcaseResetWindow))
               : 1;
+        const resetFade = rawResetFade < 0.01 ? 0 : rawResetFade;
         let activeId = caseAnchors[0].dataset.caseAnchor ?? "start";
 
         caseAnchors.forEach((anchor) => {
