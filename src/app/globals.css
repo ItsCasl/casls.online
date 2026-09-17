@@ -132,7 +132,7 @@ svg { display: block; }
 .concept-interface > span { margin-top: 5%; font: 6px var(--font-mono); color: #f0ece3cc; }
 .vatra-reveal { position: absolute; inset: 0; overflow: hidden; color: #fff7ed; opacity: var(--vatra-2); background: #2f261f; }
 .vatra-current-capture { --capture-progress: var(--vatra-scroll, 0); position: absolute; inset: 0; overflow: hidden; background: #2f261f; }
-.vatra-current-capture-expanded { --capture-progress: var(--case-preview-progress, 0); }
+.vatra-current-capture-expanded { --capture-progress: var(--case-preview-progress, 0); opacity: var(--case-preview-loop-opacity, 1); }
 .vatra-current-capture[data-static-progress="true"] { --capture-progress: var(--capture-progress-desktop, 0); }
 .vatra-capture-offset { position: absolute; inset: 0; transform: translate3d(0, calc(var(--capture-progress) * 100%), 0); will-change: transform; }
 .vatra-current-capture picture { display: block; width: 100%; transform: translate3d(0, calc(var(--capture-progress) * -100%), 0); will-change: transform; }
@@ -162,7 +162,7 @@ svg { display: block; }
 .showcase .eyebrow { color: var(--ink); }
 .case-heading { padding: 50px 0 42px; }
 .case-heading h2 { max-width: 14ch; font-size: clamp(58px, 7.7vw, 124px); line-height: .98; letter-spacing: -.067em; }
-.case-scroll-story { --case-preview-progress: 0; --case-frame-depth: 0; position: relative; min-height: 360svh; }
+.case-scroll-story { --case-preview-progress: 0; --case-preview-loop-opacity: 1; --case-frame-depth: 0; position: relative; min-height: 520svh; }
 .case-scroll-anchor { position: absolute; top: var(--case-anchor-position-desktop); left: 0; width: 1px; height: 1px; pointer-events: none; }
 .case-preview-pin { position: sticky; top: 4svh; min-height: 92svh; display: flex; align-items: center; }
 .case-preview { position: relative; width: 100%; padding: clamp(18px, 3vw, 44px); aspect-ratio: 2.04; overflow: hidden; background: #2b2544; isolation: isolate; transform: perspective(1600px) translate3d(calc(var(--case-frame-depth) * 8px), calc(var(--case-frame-depth) * -5px), 0) rotateX(calc(var(--case-frame-depth) * .35deg)); transform-origin: center; will-change: transform; }
@@ -257,6 +257,7 @@ svg { display: block; }
   .stage-diagram-count { right: 0; color: var(--paper) !important; }
   .story-scroll-cue { position: static; margin: 0 var(--gutter) 55px; width: fit-content; }
   .case-preview { transform: none; will-change: auto; }
+  .case-scroll-story { min-height: 360svh; }
 }
 
 @media (max-width: 760px) {

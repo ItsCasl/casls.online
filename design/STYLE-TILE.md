@@ -97,7 +97,7 @@ Kundenaussagen oder unbestätigten Fakten behauptet.
 | Gestalten | ca. 1,1 Viewport-Höhen | Raster, Farbe und Typografie treten schrittweise hervor. | Statische farbige Oberfläche. |
 | Schärfen | ca. 1,1 Viewport-Höhen | Äußere Ebenen verschwinden; im letzten Fünftel richten sich Frame und Capture aus und schließen. | Statische Zentralfläche mit reduzierten Ebenen. |
 | Fertiger Auftritt | ca. 1,9 Viewport-Höhen | Der Frame ist vor der Leseposition bereits final positioniert und bleibt in einem ruhigen Hold. | Statischer finaler Frame; normaler Lesefluss. |
-| Vatra-Showcase | ca. 2,4 Viewport-Höhen | Der Browserframe bleibt im Abschnitt stehen; die vertikale Ansicht folgt dem Seitenscroll. | Vollständige statische Vorschau ohne inneren Scrollbereich. |
+| Vatra-Showcase | 5,2 Viewport-Höhen | Der Browserframe bleibt gepinnt; die vertikale Capture-Quelle läuft zweimal durch. Am internen Zykluswechsel liegt ein kurzer weicher Fade, danach folgt Abschnitt 07 normal. | Vereinfachter Einzel-Durchlauf ohne äußere Parallax; Reduced Motion zeigt einen stabilen Frame. |
 
 ## Inhaltliche Grenzen
 

@@ -99,6 +99,18 @@ export function ScrollMotion() {
         const rect = caseElement.getBoundingClientRect();
         const distance = Math.max(1, rect.height - window.innerHeight);
         const progress = clamp(-rect.top / distance);
+        const cycleCount = desktop.matches ? 2 : 1;
+        const sequencePosition = progress >= 1 ? cycleCount : progress * cycleCount;
+        const sequenceProgress = progress >= 1 ? 1 : sequencePosition % 1;
+        const cycleProgress = sequencePosition % 1;
+        const cycleIndex = Math.min(cycleCount - 1, Math.floor(sequencePosition));
+        const resetFade = cycleCount < 2 || progress <= 0 || progress >= 1
+          ? 1
+          : cycleIndex < cycleCount - 1 && cycleProgress > 0.94
+            ? ease(phase(1 - cycleProgress, 0, 0.06))
+            : cycleIndex > 0 && cycleProgress < 0.06
+              ? ease(phase(cycleProgress, 0, 0.06))
+              : 1;
         let activeId = caseAnchors[0].dataset.caseAnchor ?? "start";
 
         caseAnchors.forEach((anchor) => {
@@ -106,12 +118,13 @@ export function ScrollMotion() {
             ? anchor.dataset.caseProgressMobile
             : anchor.dataset.caseProgressDesktop;
           const anchorProgress = Number(configuredProgress ?? 0);
-          if (progress + 0.002 >= anchorProgress) activeId = anchor.dataset.caseAnchor ?? activeId;
+          if (sequenceProgress + 0.002 >= anchorProgress) activeId = anchor.dataset.caseAnchor ?? activeId;
         });
 
         caseElement.dataset.caseSection = activeId;
-        caseElement.style.setProperty("--case-preview-progress", progress.toFixed(4));
-        const frameDepth = Math.sin(progress * Math.PI);
+        caseElement.style.setProperty("--case-preview-progress", sequenceProgress.toFixed(4));
+        caseElement.style.setProperty("--case-preview-loop-opacity", resetFade.toFixed(4));
+        const frameDepth = Math.sin(sequenceProgress * Math.PI);
         caseElement.style.setProperty("--case-frame-depth", frameDepth.toFixed(4));
         caseNavigation.forEach((item) => {
           const isActive = item.dataset.caseNav === activeId;
@@ -149,7 +162,8 @@ export function ScrollMotion() {
 
         if (caseElement) {
           caseElement.dataset.caseSection = "start";
-          caseElement.style.removeProperty("--case-preview-progress");
+          ["--case-preview-progress", "--case-preview-loop-opacity", "--case-frame-depth"]
+            .forEach((property) => caseElement.style.removeProperty(property));
         }
       };
     }

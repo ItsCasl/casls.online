@@ -58,17 +58,21 @@ Kapitel 05 richtet sich das Ebenenobjekt aus, schließt zum finalen Frame und
 bleibt in einem ruhigen Hold. Rückwärts löst es sich erst nach dem klaren
 Verlassen dieser Docking-Zone wieder auf.
 
-Im Showcase bewegt der native Seitenscroll dieselbe vertikale Quelle durch
-einen maskierten Browserframe; es gibt keinen inneren Scrollbereich. Die
-Navigation springt zu gemessenen Positionen des realen Seitenablaufs und folgt
-dem aktiven Zustand vorwärts wie rückwärts.
+Im Showcase bleibt der Browserframe über einen großzügigen Bereich von
+`520svh` gepinnt. Der native Seitenscroll scrubbelt dieselbe vertikale Quelle
+zweimal durch den maskierten Frame; am internen Zykluswechsel liegt ein kurzer
+weicher Fade statt eines sichtbaren Sprungs. Danach endet die Sequenz sauber
+und Abschnitt 07 folgt im normalen Lesefluss. Es gibt keinen inneren
+Scrollbereich. Die Navigation springt zu gemessenen Positionen des realen
+Seitenablaufs und folgt dem aktiven Zustand vorwärts wie rückwärts.
 
-Bis 900 px Breite entfallen Pinning und JavaScript-Choreografie.
+Bis 900 px Breite entfällt die äußere Frame-Parallax; der Showcase bleibt
+vereinfachter gepinnt und verwendet nur einen ruhigen Capture-Durchlauf.
 `prefers-reduced-motion: reduce` deaktiviert Transformationen durch Scrollen,
-Transitions und Sticky-Phasen. Mobile und Reduced Motion zeigen stattdessen
-sechs ruhige, statische Zustandsbilder. Text wird niemals für Animationen
-ausgeblendet. Auch ohne JavaScript bleiben alle Kapitel, Ankerlinks und das
-vollständige Projektpreview lesbar.
+Transitions und Sticky-Phasen. Reduced Motion zeigt stattdessen einen
+stabilen Frame. Text wird niemals für Animationen ausgeblendet. Auch ohne
+JavaScript bleiben alle Kapitel, Ankerlinks und das vollständige Projektpreview
+lesbar.
 
 ## Bewusste Platzhalter
 
@@ -92,6 +96,11 @@ Showcase verwenden exakt diese beiden Dateien. Die Vorschau ist keine
 veröffentlichte Case Study und behauptet keine Projektergebnisse. Es gibt
 keine historischen Vatra-Fragmente, rekonstruierten Screens, erfundenen
 Funktionen, Resultate oder Kundenstimmen.
+
+Der Live-iframe wurde im Browser sichtbar geladen, bleibt aber wegen der
+Cross-Origin-Grenze nicht kontrolliert scrollbar. Die lokale Capture-Variante
+ist deshalb die belastbare Produktionsgrundlage; sie braucht keine externe
+Laufzeitverbindung und dient zugleich als Poster bei verzögertem Laden.
 
 Der Kontakt-Button öffnet direkt `mailto:the@casls.de`; es gibt kein Formular
 und keine Erfolgsmeldungs-Attrappe. Der Header verlinkt für Daten & Strategie
