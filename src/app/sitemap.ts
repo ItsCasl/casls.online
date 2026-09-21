@@ -1,5 +1,11 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://casls.online", lastModified: new Date() }];
+  const lastModified = new Date();
+
+  return [
+    { url: "https://casls.online", lastModified },
+    { url: "https://casls.online/impressum", lastModified },
+    { url: "https://casls.online/datenschutz", lastModified },
+  ];
 }

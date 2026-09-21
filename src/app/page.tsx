@@ -2,7 +2,8 @@ import { Arrow } from "@/components/arrow";
 import { CaseStudy } from "@/components/case-study";
 import { ProductStory } from "@/components/product-story";
 import { ScrollMotion } from "@/components/scroll-motion";
-import { BrandLogo, SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
 
 export default function HomePage() {
@@ -24,11 +25,7 @@ export default function HomePage() {
             </div>
           </section>
         </main>
-        <footer className="site-footer section-pad">
-          <div className="footer-brand"><a href="#anfang" aria-label={site.footer.backToTop}><BrandLogo /></a><p>{site.footer.signature}</p></div>
-          <a className="text-link" href={site.links.dataAndStrategy}>{site.footer.connection}<span>casls.de</span><Arrow /></a>
-          <a className="back-top" href="#anfang" aria-label={site.footer.backToTop}><Arrow /></a>
-        </footer>
+        <SiteFooter isHome />
       </div>
       <ScrollMotion />
     </>
