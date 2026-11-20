@@ -8,11 +8,10 @@ type CaptureStyle = CSSProperties & {
 };
 
 type VatraCaptureProps = {
-  expanded?: boolean;
   progress?: { desktop: number; mobile: number };
 };
 
-export function VatraCapture({ expanded = false, progress }: VatraCaptureProps) {
+export function VatraCapture({ progress }: VatraCaptureProps) {
   const { desktop, mobile } = vatraReveal.captures;
   const style: CaptureStyle | undefined = progress
     ? {
@@ -23,7 +22,7 @@ export function VatraCapture({ expanded = false, progress }: VatraCaptureProps) 
 
   return (
     <div
-      className={`vatra-current-capture${expanded ? " vatra-current-capture-expanded" : ""}`}
+      className="vatra-current-capture"
       data-static-progress={progress ? "true" : undefined}
       style={style}
     >
@@ -34,7 +33,6 @@ export function VatraCapture({ expanded = false, progress }: VatraCaptureProps) 
             alt=""
             decoding="async"
             height={desktop.height}
-            loading={expanded ? "lazy" : "eager"}
             src={desktop.src}
             width={desktop.width}
           />

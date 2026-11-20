@@ -4,13 +4,6 @@ export type VatraCaptureAsset = {
   height: number;
 };
 
-export type VatraPreviewSection = {
-  id: string;
-  label: string;
-  desktopProgress: number;
-  mobileProgress: number;
-};
-
 export const vatraReveal = {
   source: {
     url: "https://vatrastudio.de/de",
@@ -30,6 +23,11 @@ export const vatraReveal = {
       height: 11312,
     },
   } satisfies Record<"desktop" | "mobile", VatraCaptureAsset>,
+  preview: {
+    src: "/vatra/vatra-homepage-preview.png",
+    width: 1878,
+    height: 911,
+  } satisfies VatraCaptureAsset,
   storyPositions: {
     2: { desktop: 0, mobile: 0 },
     3: { desktop: 0.216, mobile: 0.197 },
@@ -44,12 +42,4 @@ export const vatraReveal = {
     { number: "04", id: "process", label: "Vatra-Prozess", availability: "source" },
     { number: "05", id: "site", label: "Vatra-Startansicht", availability: "source" },
   ],
-  previewSections: [
-    { id: "start", label: "Start", desktopProgress: 0, mobileProgress: 0 },
-    { id: "warum-vatra", label: "Warum Vatra", desktopProgress: 0.216, mobileProgress: 0.197 },
-    { id: "entstehung", label: "Entstehung", desktopProgress: 0.402, mobileProgress: 0.383 },
-    { id: "modelle", label: "Modelle", desktopProgress: 0.653, mobileProgress: 0.576 },
-    { id: "lieferung", label: "Lieferung", desktopProgress: 0.874, mobileProgress: 0.809 },
-    { id: "anfrage", label: "Anfrage", desktopProgress: 0.983, mobileProgress: 0.901 },
-  ] satisfies ReadonlyArray<VatraPreviewSection>,
 } as const;

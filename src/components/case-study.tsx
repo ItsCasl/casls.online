@@ -1,37 +1,35 @@
-import { VatraCapture } from "@/components/vatra-reveal";
+import Image from "next/image";
 import { site } from "@/content/site";
 import { vatraReveal } from "@/content/vatra";
 
-export function CasePreview({ interactiveNavigation = false }: { interactiveNavigation?: boolean }) {
+export function CasePreview() {
   return (
-    <div className="case-preview">
+    <a
+      aria-label="Vatra Studio in einem neuen Tab öffnen"
+      className="case-preview"
+      href={vatraReveal.source.url}
+      rel="noreferrer noopener"
+      target="_blank"
+    >
       <div className="case-window">
         <div className="case-window-bar">
-          <a
-            aria-label="Aktuellen Vatra-Auftritt auf vatrastudio.de öffnen"
-            href={vatraReveal.source.url}
-            rel="noreferrer noopener"
-            target="_blank"
-          >
-            vatrastudio.de ↗
-          </a>
+          <span className="case-window-url">vatrastudio.de ↗</span>
           <span>VATRA STUDIO</span>
         </div>
         <div className="case-window-body">
-          <VatraCapture expanded />
+          <Image
+            alt=""
+            className="case-screenshot"
+            height={vatraReveal.preview.height}
+            priority
+            sizes="(max-width: 760px) 86vw, 70vw"
+            src={vatraReveal.preview.src}
+            width={vatraReveal.preview.width}
+          />
         </div>
       </div>
       <div className="case-preview-label"><span className="status-dot" />{site.showcase.mediaLabel}</div>
-      <nav className="case-preview-nav" aria-label="Bereiche der Vatra-Vorschau">
-        {vatraReveal.previewSections.map((section) => (
-          interactiveNavigation ? (
-            <a data-case-nav={section.id} href={`#vatra-preview-${section.id}`} key={section.id}>{section.label}</a>
-          ) : (
-            <span key={section.id}>{section.label}</span>
-          )
-        ))}
-      </nav>
-    </div>
+    </a>
   );
 }
 
@@ -46,20 +44,7 @@ export function CaseStudy() {
       <div className="case-heading">
         <h2 id="showcase-title">{content.heading}</h2>
       </div>
-      <div className="case-scroll-story" data-case-scroll data-case-section="start">
-        {vatraReveal.previewSections.map((section) => (
-          <span
-            aria-hidden="true"
-            className="case-scroll-anchor"
-            data-case-anchor={section.id}
-            data-case-progress-desktop={section.desktopProgress}
-            data-case-progress-mobile={section.mobileProgress}
-            id={`vatra-preview-${section.id}`}
-            key={section.id}
-          />
-        ))}
-        <div className="case-preview-pin"><CasePreview interactiveNavigation /></div>
-      </div>
+      <CasePreview />
       <div className="case-caption">
         <p>{content.description}</p>
       </div>
