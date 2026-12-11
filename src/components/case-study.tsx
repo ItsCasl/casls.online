@@ -18,7 +18,7 @@ export function CasePreview() {
         </div>
         <div className="case-window-body">
           <Image
-            alt=""
+            alt="Vatra Studio – aktuelle Startansicht"
             className="case-screenshot"
             height={vatraReveal.preview.height}
             priority
@@ -46,6 +46,7 @@ export function CaseStudy() {
       </div>
       <CasePreview />
       <div className="case-caption">
+        <p className="case-caption-sale">{content.saleNote}</p>
         <p>{content.description}</p>
       </div>
     </section>

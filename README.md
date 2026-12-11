@@ -34,9 +34,10 @@ Verdichten, Gestalten und Schärfen zum fertigen Auftritt.
 - `src/app/style-tile/page.tsx`: Design-Ansicht mit echten Website-Komponenten
   (nicht zur Indexierung bestimmt).
 
-Die Seite verwendet Systemschriften, CSS-Materialien und zwei lokal abgelegte,
-kanonische Browser-Captures. Es gibt keine entfernten Fonts, Stockbilder,
-Videos, nachgebauten Vatra-Komponenten oder neue Laufzeitabhängigkeiten.
+Die Seite verwendet Systemschriften, CSS-Materialien, lokal abgelegte,
+kanonische Browser-Captures und eine lokale Vatra-Videoaufzeichnung. Es gibt
+keine entfernten Fonts, Stockbilder, nachgebauten Vatra-Komponenten oder neue
+Laufzeitabhängigkeiten.
 Next.js rendert Seiten und Inhalte statisch vor. Es gibt kein Backend, CMS,
 Formular-Backend oder Tracking.
 

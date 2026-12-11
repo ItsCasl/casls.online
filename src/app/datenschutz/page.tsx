@@ -103,9 +103,10 @@ export default function PrivacyPage() {
         <h2 id="tracking-heading">6. Cookies, Analyse und weitere Drittinhalte</h2>
         <p>
           Im aktuell geprüften Stand setzt Casls Online selbst keine Cookies und verwendet keine
-          Analyse-, Tracking- oder Marketingdienste. Es gibt keine eingebetteten Videos, extern
-          geladenen Schriftarten, Live-iFrames oder Social-Media-Plugins. Bilder und Schriften werden
-          lokal beziehungsweise als Systemschriften bereitgestellt.
+          Analyse-, Tracking- oder Marketingdienste. Es gibt keine externen Video-Einbettungen,
+          extern geladenen Schriftarten, Live-iFrames oder Social-Media-Plugins. Die Showcase-
+          Videoaufzeichnung liegt als lokale MP4-Datei auf derselben Website; Bilder und Schriften
+          werden ebenfalls lokal beziehungsweise als Systemschriften bereitgestellt.
         </p>
       </section>
 

@@ -24,10 +24,14 @@ export const vatraReveal = {
     },
   } satisfies Record<"desktop" | "mobile", VatraCaptureAsset>,
   preview: {
-    src: "/vatra/vatra-homepage-preview.png",
-    width: 1878,
-    height: 911,
+    src: "/vatra/vatra-sale-concept-poster.webp",
+    width: 1863,
+    height: 910,
   } satisfies VatraCaptureAsset,
+  scrollVideo: {
+    src: "/vatra/vatra-scroll-adventure-2026-12-10-20-27-18.mp4",
+    type: "video/mp4",
+  },
   storyPositions: {
     2: { desktop: 0, mobile: 0 },
     3: { desktop: 0.216, mobile: 0.197 },

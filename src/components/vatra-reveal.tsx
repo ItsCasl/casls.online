@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
 import { vatraReveal } from "@/content/vatra";
+import { VatraScrollVideo } from "@/components/vatra-scroll-video";
 
 type CaptureStyle = CSSProperties & {
   "--capture-progress-desktop"?: number;
@@ -45,7 +46,7 @@ export function VatraCapture({ progress }: VatraCaptureProps) {
 export function VatraReveal() {
   return (
     <div className="vatra-reveal">
-      <VatraCapture />
+      <VatraScrollVideo />
       <span className="vatra-source-mark">AKTUELLER VATRA-AUFTRITT</span>
       <ol className="vatra-reveal-rail">
         {vatraReveal.stages.map((stage) => (

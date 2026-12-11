@@ -1,4 +1,5 @@
 import { Arrow } from "@/components/arrow";
+import { BrandIntro } from "@/components/brand-intro";
 import { CaseStudy } from "@/components/case-study";
 import { ProductStory } from "@/components/product-story";
 import { ScrollMotion } from "@/components/scroll-motion";
@@ -9,6 +10,7 @@ import { site } from "@/content/site";
 export default function HomePage() {
   return (
     <>
+      <BrandIntro />
       <a className="skip-link" href="#inhalt">Zum Inhalt</a>
       <div id="anfang" className="opening">
         <SiteHeader />

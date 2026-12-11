@@ -78,6 +78,7 @@ export const site = {
   showcase: {
     eyebrow: "Geplanter Showcase",
     heading: "Vatra Studio — ein aktueller Einblick.",
+    saleNote: "Dieses Website-Konzept steht zum Verkauf. Sie möchten es live erleben? Schreiben Sie mir über den Button „Schreiben Sie mir“ – dann vereinbaren wir einen persönlichen Demo-Termin.",
     description: "Die Vorschau zeigt den heutigen Stand der Website. Kontext und gestalterische Entscheidungen ergänze ich, sobald sie geprüft und freigegeben sind.",
     mediaLabel: "Aktueller Vatra-Auftritt · reale Inhalte",
   },

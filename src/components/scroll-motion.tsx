@@ -59,14 +59,7 @@ export function ScrollMotion() {
         const vatra3 = stage > 3 ? 1 : stage === 3 ? phase(chapterProgress, 0, 0.34) : 0;
         const vatra4 = stage > 4 ? 1 : stage === 4 ? phase(chapterProgress, 0.05, 0.48) : 0;
         const vatra5 = stage >= 5 ? 1 : 0;
-        const developingPosition = mix(0.216, 0.402, phase(chapterProgress, 0.06, 0.48));
-        const vatraScroll = stage < 3
-          ? 0
-          : stage === 3
-            ? 0.216 * phase(chapterProgress, 0.08, 0.84)
-            : stage === 4
-              ? mix(developingPosition, 0, phase(chapterProgress, 0.55, 0.82))
-              : 0;
+        const vatraVideoProgress = stage < 2 ? 0 : stage >= 5 ? 1 : ((stage - 2) + chapterProgress) / 3;
 
         storyElement.dataset.stage = String(stage);
         storyElement.dataset.vatraStage = stage >= 2 ? String(stage) : "0";
@@ -84,7 +77,7 @@ export function ScrollMotion() {
         storyElement.style.setProperty("--vatra-3", vatra3.toFixed(4));
         storyElement.style.setProperty("--vatra-4", vatra4.toFixed(4));
         storyElement.style.setProperty("--vatra-5", vatra5.toFixed(4));
-        storyElement.style.setProperty("--vatra-scroll", vatraScroll.toFixed(4));
+        storyElement.style.setProperty("--vatra-video-progress", vatraVideoProgress.toFixed(4));
       }
 
       function update() {
@@ -106,7 +99,7 @@ export function ScrollMotion() {
         if (storyElement) {
           storyElement.dataset.stage = "0";
           storyElement.dataset.vatraStage = "0";
-          ["--story-progress", "--chapter-progress", "--loose", "--structure", "--design", "--sharpen", "--finish", "--tilt-x", "--tilt-y", "--turn", "--vatra-2", "--vatra-3", "--vatra-4", "--vatra-5", "--vatra-scroll"]
+          ["--story-progress", "--chapter-progress", "--loose", "--structure", "--design", "--sharpen", "--finish", "--tilt-x", "--tilt-y", "--turn", "--vatra-2", "--vatra-3", "--vatra-4", "--vatra-5", "--vatra-video-progress"]
             .forEach((property) => storyElement.style.removeProperty(property));
         }
       };
